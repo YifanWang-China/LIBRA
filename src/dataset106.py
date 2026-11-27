@@ -1,15 +1,15 @@
 """Read-Only, Zero-PII Tri-Cohort Clinical Loader for Experiment 106 (NMI Multi-Center Suite).
 
-Covers 3 Independent Healthcare Systems across 2 Countries and 77 Hospitals (>75,000 ICU Admissions):
-  1. `fuwai_decompensation`: Fuwai Cardiovascular Surgical Cohort (2022 dev -> 2023 prospective holdout,
-                             45,781 test windows, 5 dynamic organ panels, non-uniform costs [1.0..1.5]).
-  2. `fuwai_aki_6_72h`:      Fuwai Early Post-Op (0-6h) Dynamic Testing -> 6-72h Incident KDIGO AKI
-                             (2,141 2023 prospective surgical admissions, 5 dynamic organ panels).
-  3. `mimic_cvicu`:          MIMIC-IV Cardiovascular Surgical ICU (Beth Israel Deaconess Medical Center,
-                             Boston, USA; 14,802 stays / 43,080 windows; 4 dynamic organ panels).
-  4. `eicu_multicenter`:     eICU v2.0 Multi-Center Cardiac Surgical ICU (30,810 stays / 83,573 windows
-                             across 75 US hospitals; locked test = 5,788 stays from 14 completely unseen
-                             external US hospitals; 4 dynamic organ panels).
+Covers 3 Independent Healthcare Systems across 2 Countries and 77 Hospitals (75,482 Unique ICU Admissions):
+  1. `fuwai_decompensation`: Fuwai Prolonged ICU/Mortality Cohort (in-hospital mortality or postoperative
+                             ICU stay >72 h; 2022 dev -> 2023 temporal holdout, 45,781 test windows, 5 panels).
+  2. `fuwai_aki_6_72h`:      Fuwai Incident AKI Cohort (nested 0-6 h landmark subset predicting 6-72 h
+                             KDIGO Stage 1-3 creatinine-defined AKI; 2,141 2023 holdout surgical stays).
+  3. `mimic_cvicu`:          MIMIC-IV Cardiovascular Surgical ICU (in-hospital mortality or ICU stay >72 h;
+                             Beth Israel Deaconess Medical Center, Boston, USA; 14,802 stays / 43,080 windows).
+  4. `eicu_multicenter`:     eICU v2.0 Multi-Center Cardiac Surgical ICU (in-hospital mortality or ICU stay >72 h;
+                             30,810 stays / 83,573 windows across 75 US hospitals; locked external test = 5,788
+                             stays / 15,374 windows from 14 unseen US hospitals).
 
 STRICT PRIVACY & CAUSAL GOVERNANCE (docs/INPUT_SCHEMA.md):
   - Strictly read-only access to existing workspace parquets; ZERO patient-level files, identifiers,
@@ -39,15 +39,9 @@ import pandas as pd
 import torch
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-WORKSPACE = ROOT.parent
-NPJ_V2_DIR = WORKSPACE / "experiments" / "periop_lab_agent" / "npj_dm_v2_20261117"
-EXP100_DIR = ROOT / "experiments" / "100_scope_public_benchmarks"
-EXP103_DIR = ROOT / "experiments" / "103_scope_v2_periop_nmi"
-
-for _p in (str(EXP100_DIR), str(EXP103_DIR)):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
+ROOT = HERE.parents[0]
+DATA_ROOT = Path(os.environ.get("LIBRA_DATA_DIR", str(ROOT / "data")))
+NPJ_V2_DIR = DATA_ROOT / "clinical_cohorts"
 
 from dataset103 import load_periop_cohort_v2  # noqa: E402
 from datasets100 import _fit_transforms  # noqa: E402

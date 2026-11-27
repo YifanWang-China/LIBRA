@@ -1,40 +1,34 @@
 """Extended Data Figures 1 - 4 for LIBRA Nature Machine Intelligence manuscript.
 
-Expresses full per-dataset trajectories, per-dataset shared-quota curves,
-public & clinical component ablations, 4-cohort multi-metric ensemble profiles,
-cost-regime organ-panel share shifts, and explicit 34-subgroup performance strips.
-Enforces ZERO panel subtitles and strictly uniform Arial character width/size.
+Native 166-mm width (1:1 scale in sn-jnl) with readable >=6.1 pt Arial text,
+aligned clinical endpoint naming ('Fuwai Recovery'), and discrete subgroup markers.
 """
 
 from __future__ import annotations
 
-import os
 import sys
 from pathlib import Path
 _SRC_DIR = str(Path(__file__).resolve().parent)
 if _SRC_DIR not in sys.path:
     sys.path.insert(0, _SRC_DIR)
 
-from pathlib import Path
-
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib import gridspec
+from PIL import Image
 
 from draw_libra_figures import (
     BLUE,
-    COMPARATOR,
     CORAL,
     DARK,
     EXP,
     FS,
-    FS_AXIS,
+    FS_SMALL,
     GOLD,
     GREY,
     INK,
     MUTED_TEXT,
-    PALE,
     PURPLE,
     QA_DIR,
     TEAL,
@@ -45,7 +39,6 @@ from draw_libra_figures import (
     save_and_audit,
     setup_rc,
 )
-from PIL import Image
 
 
 # ===========================================================================
@@ -56,7 +49,7 @@ def draw_ed_fig1() -> Path:
     macro_idx = macro.set_index("method")
 
     fig = plt.figure(figsize=(WIDTH_IN, 4.45), dpi=300)
-    gs = gridspec.GridSpec(2, 4, figure=fig, hspace=0.40, wspace=0.38, left=0.085, right=0.985, top=0.945, bottom=0.12)
+    gs = gridspec.GridSpec(2, 4, figure=fig, hspace=0.42, wspace=0.40, left=0.090, right=0.985, top=0.945, bottom=0.125)
     axes = [fig.add_subplot(gs[r, c]) for r in range(2) for c in range(4)]
 
     ds_specs = [
@@ -90,15 +83,14 @@ def draw_ed_fig1() -> Path:
             ax.plot(ks, mu, color=col, linestyle=ls, linewidth=lw, label=ml if idx == 0 else None, zorder=5 if mk == "LIBRA_v11" else 3)
             if mk == "LIBRA_v11":
                 ax.fill_between(ks, mu - sd, mu + sd, color=col, alpha=0.14, linewidth=0)
-        ax.text(0.96, 0.08, ds_tag, transform=ax.transAxes, ha="right", va="bottom", fontsize=FS, fontweight="bold", color=INK)
+        ax.text(0.96, 0.08, ds_tag, transform=ax.transAxes, ha="right", va="bottom", fontsize=FS_SMALL, fontweight="bold", color=INK)
         if idx >= 4:
             ax.set_xlabel("Step (k)")
         if idx in (0, 4):
             ax.set_ylabel("Metric (n = 10)")
         clean_ax(ax)
-        panel_label(ax, letters[idx], dx=-0.26, dy=1.03)
+        panel_label(ax, letters[idx], dx=-0.27, dy=1.03)
 
-    # Panel h: Macro Final Score across all 8 methods
     ax_h = axes[7]
     m_all = ["LIBRA_v11", "SEFA", "LIBRA_v11_SamePred", "GDFS", "AACO_kNN", "EDDI_CMI", "FixedMLP", "DIME"]
     lbl_all = ["LIBRA", "SEFA", "Same", "GDFS", "AACO", "EDDI", "FMLP", "DIME"]
@@ -107,16 +99,16 @@ def draw_ed_fig1() -> Path:
     vals_h = [float(macro_idx.loc[m, "macro_final"]) for m in m_all]
     ax_h.barh(ys_h, vals_h, height=0.62, color=cols_all, alpha=0.90, edgecolor="white", linewidth=0.45)
     for y_i, v in zip(ys_h, vals_h):
-        ax_h.text(v + 0.003, y_i, f"{v:.3f}", va="center", ha="left", fontsize=FS, fontweight="bold" if y_i == ys_h[0] else "normal", color=INK)
+        ax_h.text(v + 0.003, y_i, f"{v:.3f}", va="center", ha="left", fontsize=FS_SMALL, fontweight="bold" if y_i == ys_h[0] else "normal", color=INK)
     ax_h.set_yticks(ys_h)
-    ax_h.set_yticklabels(lbl_all, fontsize=FS)
-    ax_h.set_xlim(0.74, 0.905)
+    ax_h.set_yticklabels(lbl_all, fontsize=FS_SMALL)
+    ax_h.set_xlim(0.74, 0.915)
     ax_h.set_xlabel("Macro terminal")
     clean_ax(ax_h)
-    panel_label(ax_h, "h", dx=-0.26, dy=1.03)
+    panel_label(ax_h, "h", dx=-0.27, dy=1.03)
 
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.52, 0.005), ncol=7, frameon=False, fontsize=FS, handlelength=1.4, columnspacing=0.9)
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.52, 0.005), ncol=7, frameon=False, fontsize=FS, handlelength=1.4, columnspacing=0.8)
     return save_and_audit(fig, "ed_fig1_public_trajectories", axes)
 
 
@@ -128,7 +120,7 @@ def draw_ed_fig2() -> Path:
     abl105 = pd.read_csv(EXP / "105_libra_public_blind_benchmarks" / "ABLATION_SUMMARY.csv")
 
     fig = plt.figure(figsize=(WIDTH_IN, 4.45), dpi=300)
-    gs = gridspec.GridSpec(2, 4, figure=fig, hspace=0.40, wspace=0.38, left=0.085, right=0.985, top=0.945, bottom=0.12)
+    gs = gridspec.GridSpec(2, 4, figure=fig, hspace=0.42, wspace=0.40, left=0.090, right=0.985, top=0.945, bottom=0.125)
     axes = [fig.add_subplot(gs[r, c]) for r in range(2) for c in range(4)]
 
     ds_specs = [
@@ -159,17 +151,16 @@ def draw_ed_fig2() -> Path:
             bv = float(np.mean([r["methods"][mk]["shared_quota"]["base"] for r in sub]))
             qv = [float(np.mean([r["methods"][mk]["shared_quota"]["quotas"][qk]["metric"] for r in sub])) for qk in ("q25", "q50", "q75")]
             ax.plot(x_q, [bv] + qv, color=col, linestyle=ls, linewidth=lw, marker="o" if mk == "LIBRA_v11" else None, markersize=2.4, label=ml if idx == 0 else None, zorder=5 if mk == "LIBRA_v11" else 3)
-        ax.text(0.04, 0.95, ds_tag, transform=ax.transAxes, ha="left", va="top", fontsize=FS, fontweight="bold", color=INK)
+        ax.text(0.04, 0.95, ds_tag, transform=ax.transAxes, ha="left", va="top", fontsize=FS_SMALL, fontweight="bold", color=INK)
         ax.set_xticks(x_q)
-        ax.set_xticklabels(["B0", "Q25", "Q50", "Q75"], fontsize=FS)
+        ax.set_xticklabels(["B0", "Q25", "Q50", "Q75"], fontsize=FS_SMALL)
         if idx >= 4:
             ax.set_xlabel("Shared quota")
         if idx in (0, 4):
             ax.set_ylabel("Score (n = 10)")
         clean_ax(ax)
-        panel_label(ax, letters[idx], dx=-0.26, dy=1.03)
+        panel_label(ax, letters[idx], dx=-0.27, dy=1.03)
 
-    # Panel h: Public Component Ablation across 4 datasets (Exp 105)
     ax_h = axes[7]
     variants = [
         ("LIBRA_Full", "Full LIBRA", DARK),
@@ -182,16 +173,16 @@ def draw_ed_fig2() -> Path:
     means_v = [float(abl105[abl105["variant"] == vk]["seq_auc_mean"].mean()) for vk, _, _ in variants]
     for y_i, mv, (_, _, col) in zip(ys_v, means_v, variants):
         ax_h.barh(y_i, mv, height=0.60, color=col, edgecolor="white", linewidth=0.45)
-        ax_h.text(mv + 0.003, y_i, f"{mv:.3f}", va="center", ha="left", fontsize=FS, fontweight="bold" if y_i == ys_v[0] else "normal", color=INK)
+        ax_h.text(mv + 0.003, y_i, f"{mv:.3f}", va="center", ha="left", fontsize=FS_SMALL, fontweight="bold" if y_i == ys_v[0] else "normal", color=INK)
     ax_h.set_yticks(ys_v)
-    ax_h.set_yticklabels([v[1] for v in variants], fontsize=FS)
-    ax_h.set_xlim(0.68, 0.758)
+    ax_h.set_yticklabels([v[1] for v in variants], fontsize=FS_SMALL)
+    ax_h.set_xlim(0.68, 0.764)
     ax_h.set_xlabel("4-task Seq-AUC")
     clean_ax(ax_h)
-    panel_label(ax_h, "h", dx=-0.26, dy=1.03)
+    panel_label(ax_h, "h", dx=-0.27, dy=1.03)
 
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.52, 0.005), ncol=7, frameon=False, fontsize=FS, handlelength=1.4, columnspacing=0.9)
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.52, 0.005), ncol=7, frameon=False, fontsize=FS, handlelength=1.4, columnspacing=0.8)
     return save_and_audit(fig, "ed_fig2_public_quotas_ablations", axes)
 
 
@@ -203,13 +194,13 @@ def draw_ed_fig3() -> Path:
     cabl = pd.read_csv(EXP / "106_libra_tricohort_nmi" / "CLINICAL_ABLATION_SUMMARY.csv")
 
     fig = plt.figure(figsize=(WIDTH_IN, 4.85), dpi=300)
-    gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.42, wspace=0.38, left=0.115, right=0.975, top=0.945, bottom=0.095)
+    gs = gridspec.GridSpec(2, 2, figure=fig, hspace=0.44, wspace=0.40, left=0.120, right=0.975, top=0.945, bottom=0.095)
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
     ax_c = fig.add_subplot(gs[1, 0])
     ax_d = fig.add_subplot(gs[1, 1])
 
-    tasks = [("eicu_multicenter", "eICU"), ("mimic_cvicu", "MIMIC"), ("fuwai_decompensation", "Fuwai Dec"), ("fuwai_aki_6_72h", "Fuwai AKI")]
+    tasks = [("eicu_multicenter", "eICU"), ("mimic_cvicu", "MIMIC"), ("fuwai_decompensation", "Fuwai Rec."), ("fuwai_aki_6_72h", "Fuwai AKI")]
     methods = [
         ("LIBRA", "LIBRA", DARK),
         ("EDDI_CMI", "EDDI", TEAL),
@@ -232,27 +223,26 @@ def draw_ed_fig3() -> Path:
 
     ax_a.set_xticks(xs)
     ax_a.set_xticklabels([t[1] for t in tasks], fontsize=FS)
-    ax_a.set_ylim(0.35, 0.77)
+    ax_a.set_ylim(0.35, 0.78)
     ax_a.set_ylabel("Single-seed AUPRC (B = 1.0)")
-    ax_a.legend(loc="upper right", ncol=3, frameon=False, fontsize=FS, handlelength=0.9, handletextpad=0.25, columnspacing=0.5)
+    ax_a.legend(loc="upper right", ncol=3, frameon=False, fontsize=FS_SMALL, handlelength=0.9, handletextpad=0.25, columnspacing=0.45)
     clean_ax(ax_a)
-    panel_label(ax_a, "a", dx=-0.22, dy=1.03)
+    panel_label(ax_a, "a", dx=-0.24, dy=1.03)
 
     ax_b.set_xticks(xs)
     ax_b.set_xticklabels([t[1] for t in tasks], fontsize=FS)
-    ax_b.set_ylim(0.095, 0.180)
+    ax_b.set_ylim(0.095, 0.182)
     ax_b.set_ylabel("Calibrated Brier score ↓")
     clean_ax(ax_b)
-    panel_label(ax_b, "b", dx=-0.22, dy=1.03)
+    panel_label(ax_b, "b", dx=-0.24, dy=1.03)
 
     ax_c.set_xticks(xs)
     ax_c.set_xticklabels([t[1] for t in tasks], fontsize=FS)
     ax_c.set_ylim(60, 134)
-    ax_c.set_ylabel("Top-15% alert true positives (/1k)")
+    ax_c.set_ylabel("Top-15% true positives (/1k)")
     clean_ax(ax_c)
-    panel_label(ax_c, "c", dx=-0.22, dy=1.03)
+    panel_label(ax_c, "c", dx=-0.24, dy=1.03)
 
-    # d: Clinical Component Ablation on eICU & Fuwai AKI (AUPRC, Exp 106)
     c_vars = [
         ("LIBRA_Full", "Full LIBRA", DARK),
         ("w/o_Functional_Influence_CE", "− Hájek-Bregman", TEAL),
@@ -264,39 +254,39 @@ def draw_ed_fig3() -> Path:
         y_i = ys_d[idx_v]
         v_eicu = float(cabl[(cabl["task"] == "eicu_multicenter") & (cabl["variant"] == vk)].iloc[0]["auprc_mean"])
         v_aki = float(cabl[(cabl["task"] == "fuwai_aki_6_72h") & (cabl["variant"] == vk)].iloc[0]["auprc_mean"])
-        ax_d.barh(y_i + 0.16, v_eicu, height=0.28, color=col, alpha=0.92, label="eICU" if idx_v == 0 else None)
-        ax_d.barh(y_i - 0.16, v_aki, height=0.28, color=col, alpha=0.55, label="Fuwai AKI" if idx_v == 0 else None)
-        ax_d.text(v_eicu + 0.004, y_i + 0.16, f"{v_eicu:.3f}", va="center", ha="left", fontsize=FS, color=INK)
-        ax_d.text(v_aki + 0.004, y_i - 0.16, f"{v_aki:.3f}", va="center", ha="left", fontsize=FS, color=MUTED_TEXT)
+        ax_d.barh(y_i + 0.16, v_eicu, height=0.28, color=col, alpha=0.92)
+        ax_d.barh(y_i - 0.16, v_aki, height=0.28, color=col, alpha=0.55)
+        ax_d.text(v_eicu + 0.004, y_i + 0.16, f"{v_eicu:.3f}", va="center", ha="left", fontsize=FS_SMALL, color=INK)
+        ax_d.text(v_aki + 0.004, y_i - 0.16, f"{v_aki:.3f}", va="center", ha="left", fontsize=FS_SMALL, color=MUTED_TEXT)
 
     ax_d.set_yticks(ys_d)
-    ax_d.set_yticklabels([v[1] for v in c_vars], fontsize=FS)
-    ax_d.set_xlim(0.42, 0.645)
+    ax_d.set_yticklabels([v[1] for v in c_vars], fontsize=FS_SMALL)
+    ax_d.set_xlim(0.42, 0.655)
     ax_d.set_xlabel("Clinical AUPRC (upper: eICU, lower: Fuwai AKI)")
     clean_ax(ax_d)
-    panel_label(ax_d, "d", dx=-0.22, dy=1.03)
+    panel_label(ax_d, "d", dx=-0.24, dy=1.03)
 
     return save_and_audit(fig, "ed_fig3_clinical_ensemble_ablations", [ax_a, ax_b, ax_c, ax_d])
 
 
 # ===========================================================================
-# Extended Data Fig. 4: Pan-Style 34-Subgroup Strip + Cost-Regime Panel Share Shift
+# Extended Data Fig. 4: 30-Subgroup Discrete AUROC Strip + Cost-Regime Panel Shares
 # ===========================================================================
 def draw_ed_fig4() -> Path:
     eq = pd.read_csv(EXP / "106_libra_tricohort_nmi" / "SUBGROUP_EQUITY.csv")
     cost = pd.read_csv(EXP / "107_libra_clinical_decoupling_and_transfer" / "COST_SENSITIVITY_SUMMARY.csv")
 
     fig = plt.figure(figsize=(WIDTH_IN, 5.15), dpi=300)
-    gs = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[1.35, 1.0], hspace=0.48, left=0.095, right=0.985, top=0.955, bottom=0.115)
+    gs = gridspec.GridSpec(2, 1, figure=fig, height_ratios=[1.35, 1.0], hspace=0.50, left=0.100, right=0.985, top=0.955, bottom=0.115)
     ax_a = fig.add_subplot(gs[0, 0])
-    gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1, 0], wspace=0.34)
+    gs_bot = gridspec.GridSpecFromSubplotSpec(1, 2, subplot_spec=gs[1, 0], wspace=0.36)
     ax_b = fig.add_subplot(gs_bot[0, 0])
     ax_c = fig.add_subplot(gs_bot[0, 1])
 
-    # --- a: Pan-style 34-Subgroup Explicit AUROC Strip with Cohort Background Shading ---
+    # --- a: 30 Pre-Specified Clinical Subgroups (Discrete markers + vertical stems, NO connecting lines!) ---
     piv = eq.pivot(index=["task", "subgroup"], columns="method", values="auroc")
     short_sg = {
-        "All_Holdout": "All", "All_2023_Holdout": "All", "Window_0_6h": "0–6h", "Window_6_24h": "6–24h", "Window_24_72h": "24–72h",
+        "Window_0_6h": "0–6h", "Window_6_24h": "6–24h", "Window_24_72h": "24–72h",
         "Age_ge_70": "≥70y", "Age_lt_70": "<70y", "Female": "Fem", "Male": "Male", "Teaching_Hospital": "Teach",
         "NonTeaching_Hospital": "Non-T", "CABG_Surgery": "CABG", "Valve_Surgery": "Valve", "Aortic_Surgery": "Aortic",
         "Comorbid_Diabetes": "DM", "Renal_Risk_CKD_or_CrHi": "CKD",
@@ -304,14 +294,16 @@ def draw_ed_fig4() -> Path:
     cohort_bands = [
         ("eicu_multicenter", "eICU", "#EBF4F1"),
         ("mimic_cvicu", "MIMIC", "#EEF3F7"),
-        ("fuwai_decompensation", "Fuwai Dec", "#F6F3EC"),
+        ("fuwai_decompensation", "Fuwai Recovery", "#F6F3EC"),
         ("fuwai_aki_6_72h", "Fuwai AKI", "#F4F0F6"),
     ]
     rows_a = []
     cur = 0
     for tk, cname, tint in cohort_bands:
-        sgs = [s for (t_i, s) in piv.index if t_i == tk]
+        sgs = [s for (t_i, s) in piv.index if t_i == tk and s not in ("All_Holdout", "All_2023_Holdout")]
         ax_a.axvspan(cur - 0.5, cur + len(sgs) - 0.5, color=tint, alpha=0.90, zorder=0)
+        if cur > 0:
+            ax_a.axvline(cur - 0.5, color=GREY, linewidth=0.65, zorder=1)
         ax_a.text(cur + (len(sgs) - 1) * 0.5, 0.904, cname, ha="center", va="top", fontsize=FS, fontweight="bold", color=INK)
         for s in sgs:
             r = piv.loc[(tk, s)]
@@ -319,22 +311,26 @@ def draw_ed_fig4() -> Path:
             cur += 1
 
     xs_a = np.arange(len(rows_a))
-    ax_a.plot(xs_a, [r[1] for r in rows_a], "o-", color=DARK, linewidth=1.2, markersize=3.0, label="LIBRA", zorder=5)
-    ax_a.plot(xs_a, [r[2] for r in rows_a], "s--", color=PURPLE, linewidth=0.9, markersize=2.3, label="AACO-kNN", zorder=4)
-    ax_a.plot(xs_a, [r[3] for r in rows_a], "^:", color=BLUE, linewidth=0.9, markersize=2.4, label="SEFA", zorder=3)
-    ax_a.plot(xs_a, [r[4] for r in rows_a], "d-.", color=CORAL, linewidth=0.9, markersize=2.3, label="Rout. BG", zorder=3)
+    for xi, r_t in zip(xs_a, rows_a):
+        vals_col = r_t[1:]
+        ax_a.plot([xi, xi], [min(vals_col), max(vals_col)], color=GREY, linewidth=0.75, alpha=0.65, zorder=2)
+
+    ax_a.scatter(xs_a, [r[1] for r in rows_a], s=20, marker="o", color=DARK, edgecolors="white", linewidth=0.45, label="LIBRA", zorder=6)
+    ax_a.scatter(xs_a, [r[2] for r in rows_a], s=14, marker="s", color=PURPLE, alpha=0.88, label="AACO-kNN", zorder=5)
+    ax_a.scatter(xs_a, [r[3] for r in rows_a], s=15, marker="^", color=BLUE, alpha=0.88, label="SEFA", zorder=4)
+    ax_a.scatter(xs_a, [r[4] for r in rows_a], s=14, marker="D", color=CORAL, alpha=0.88, label="Rout. BG", zorder=3)
 
     ax_a.set_xlim(-0.7, len(rows_a) - 0.3)
     ax_a.set_ylim(0.642, 0.915)
     ax_a.set_xticks(xs_a)
-    ax_a.set_xticklabels([r[0] for r in rows_a], rotation=55, ha="right", fontsize=FS)
+    ax_a.set_xticklabels([r[0] for r in rows_a], rotation=55, ha="right", fontsize=FS_SMALL)
     ax_a.set_ylabel("Subgroup AUROC (B = 1.0)")
-    ax_a.legend(loc="lower right", ncol=4, frameon=False, fontsize=FS, handlelength=1.2, columnspacing=0.7)
+    ax_a.legend(loc="lower right", ncol=4, frameon=False, fontsize=FS, handlelength=1.0, columnspacing=0.7)
     clean_ax(ax_a)
-    panel_label(ax_a, "a", dx=-0.09, dy=1.03)
+    panel_label(ax_a, "a", dx=-0.10, dy=1.03)
 
-    # --- b & c: LIBRA Organ-Panel Share Adaptation across Cost Regimes (MIMIC & eICU) ---
-    reg_order = [("Default_Clinical", "Clinical\ncost"), ("Uniform_Equal", "Uniform\nequal"), ("Phlebotomy_mL", "Phlebotomy\n(mL)")]
+    # --- b & c: LIBRA Organ-Panel Share Adaptation across Cost Regimes ---
+    reg_order = [("Default_Clinical", "Clinical\ncost"), ("Uniform_Equal", "Uniform\nequal"), ("Phlebotomy_mL", "Phlebotomy\n(ml)")]
     p_cols = [("share_blood_gas", "Blood gas", DARK), ("share_cbc", "CBC", BLUE), ("share_chem_renal", "Chem/Renal", GOLD), ("share_coag", "Coag", CORAL)]
 
     for ax_s, tk, tag_t, let_s in [(ax_b, "mimic_cvicu", "MIMIC-CVICU", "b"), (ax_c, "eicu_multicenter", "eICU multicenter", "c")]:
@@ -346,15 +342,15 @@ def draw_ed_fig4() -> Path:
             ax_s.bar(x_r, vals, bottom=bots, width=0.52, color=col, edgecolor="white", linewidth=0.5, label=plbl if tk == "mimic_cvicu" else None)
             for xi, (vv, bb) in enumerate(zip(vals, bots)):
                 if vv >= 11.0:
-                    ax_s.text(xi, bb + vv * 0.5, f"{vv:.0f}%", ha="center", va="center", fontsize=FS, color="white", fontweight="bold")
+                    ax_s.text(xi, bb + vv * 0.5, f"{vv:.0f}%", ha="center", va="center", fontsize=FS_SMALL, color="white", fontweight="bold")
             bots += vals
         ax_s.text(0.03, 0.96, tag_t, transform=ax_s.transAxes, ha="left", va="top", fontsize=FS, fontweight="bold", color=INK)
         ax_s.set_xticks(x_r)
         ax_s.set_xticklabels([r[1] for r in reg_order], fontsize=FS)
-        ax_s.set_ylim(0, 146)
+        ax_s.set_ylim(0, 148)
         ax_s.set_ylabel("Panel acquisition rate (%)")
         clean_ax(ax_s)
-        panel_label(ax_s, let_s, dx=-0.20, dy=1.03)
+        panel_label(ax_s, let_s, dx=-0.22, dy=1.03)
 
     handles_b, labels_b = ax_b.get_legend_handles_labels()
     fig.legend(handles_b, labels_b, loc="lower center", bbox_to_anchor=(0.54, 0.01), ncol=4, frameon=False, fontsize=FS, handlelength=1.1, columnspacing=0.9)
