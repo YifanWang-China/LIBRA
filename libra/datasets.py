@@ -57,6 +57,7 @@ class BenchmarkSplit:
     M_train: torch.Tensor
     M_val: torch.Tensor
     M_test: torch.Tensor | None
+    split_seed: int = 5
 
 
 def _fit_transforms(
@@ -211,6 +212,7 @@ def load_public_benchmark(
             X_train_cdf=c_tr, X_val_cdf=c_va, X_test_cdf=c_te if allow_test else None,
             y_train=Y[tr], y_val=Y[va], y_test=Y[te] if allow_test else None,
             M_train=M[tr], M_val=M[va], M_test=M[te] if allow_test else None,
+            split_seed=int(split_seed),
         )
 
     if key == "cube_nm":
@@ -233,6 +235,7 @@ def load_public_benchmark(
             X_train_cdf=c_tr, X_val_cdf=c_va, X_test_cdf=c_te if allow_test else None,
             y_train=Y_tr, y_val=Y_va, y_test=Y_te if allow_test else None,
             M_train=M_tr, M_val=M_va, M_test=M_te if allow_test else None,
+            split_seed=int(split_seed),
         )
 
     if key == "housing":
@@ -264,6 +267,7 @@ def load_public_benchmark(
             X_train_cdf=c_tr, X_val_cdf=c_va, X_test_cdf=c_te if allow_test else None,
             y_train=Y[tr], y_val=Y[va], y_test=Y[te] if allow_test else None,
             M_train=M[tr], M_val=M[va], M_test=M[te] if allow_test else None,
+            split_seed=int(split_seed),
         )
 
     if key == "bank":
@@ -288,6 +292,7 @@ def load_public_benchmark(
             X_train_cdf=c_tr, X_val_cdf=c_va, X_test_cdf=c_te if allow_test else None,
             y_train=Y[tr], y_val=Y[va], y_test=Y[te] if allow_test else None,
             M_train=M[tr], M_val=M[va], M_test=M[te] if allow_test else None,
+            split_seed=int(split_seed),
         )
 
     if key == "miniboone":
@@ -317,6 +322,7 @@ def load_public_benchmark(
             X_train_cdf=c_tr, X_val_cdf=c_va, X_test_cdf=c_te if allow_test else None,
             y_train=Y[tr], y_val=Y[va], y_test=Y[te] if allow_test else None,
             M_train=M[tr], M_val=M[va], M_test=M[te] if allow_test else None,
+            split_seed=int(split_seed),
         )
 
     if key == "physionet":
@@ -340,6 +346,7 @@ def load_public_benchmark(
             X_train_cdf=c_tr, X_val_cdf=c_va, X_test_cdf=c_te if allow_test else None,
             y_train=Y[tr], y_val=Y[va], y_test=Y[te] if allow_test else None,
             M_train=M[tr], M_val=M[va], M_test=M[te] if allow_test else None,
+            split_seed=int(split_seed),
         )
 
     if key == "diabetes":
@@ -363,6 +370,7 @@ def load_public_benchmark(
             X_train_cdf=c_tr, X_val_cdf=c_va, X_test_cdf=c_te if allow_test else None,
             y_train=Y[tr], y_val=Y[va], y_test=Y[te] if allow_test else None,
             M_train=M[tr], M_val=M[va], M_test=M[te] if allow_test else None,
+            split_seed=int(split_seed),
         )
 
     raise ValueError(f"Unknown public benchmark {name!r}; expected one of {PUBLIC_BENCHMARKS}")

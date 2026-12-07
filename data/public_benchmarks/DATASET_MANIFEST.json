@@ -3,23 +3,41 @@
   "files": {
     "cal_housing.npz": {
       "size_mb": 0.348,
-      "sha256": "fe5863a14545e8f342c49fc2f4d54c51525f18f8e883ffa08efe4869b5dfea9b"
+      "sha256": "fe5863a14545e8f342c49fc2f4d54c51525f18f8e883ffa08efe4869b5dfea9b",
+      "license": "Public Domain (StatLib / OpenML)",
+      "source_url": "https://www.openml.org/d/537"
     },
     "bank_marketing.npz": {
       "size_mb": 0.533,
-      "sha256": "1c8fc3beed9f09ded917f40f838564bbaa929998192440555b51aed6b4f069eb"
+      "sha256": "1c8fc3beed9f09ded917f40f838564bbaa929998192440555b51aed6b4f069eb",
+      "license": "CC BY 4.0 (UCI Machine Learning Repository)",
+      "citation_or_doi": "https://doi.org/10.24432/C5K306"
     },
     "miniboone.npz": {
       "size_mb": 8.418,
-      "sha256": "e19974ed1314e4cc9d9c644e79986d5c8b5c9298da8ca46e427183a1b649d4ee"
+      "sha256": "e19974ed1314e4cc9d9c644e79986d5c8b5c9298da8ca46e427183a1b649d4ee",
+      "license": "CC BY 4.0 (UCI Machine Learning Repository)",
+      "citation_or_doi": "https://doi.org/10.24432/C56826"
     },
     "physionet2012.npz": {
       "size_mb": 0.848,
-      "sha256": "a0e582045b89f3eaa0af6cf6c68d6400d2d2736e174f9f16c1b68156bbbea237"
+      "sha256": "a0e582045b89f3eaa0af6cf6c68d6400d2d2736e174f9f16c1b68156bbbea237",
+      "license": "ODC-By v1.0 (PhysioNet)",
+      "citation_or_doi": "https://physionet.org/content/challenge-2012/1.0.0/"
     },
     "nhanes_diabetes.npz": {
       "size_mb": 2.234,
-      "sha256": "85e9f85a9df6d6250c9800d7d900257d162b236783c21bc5714735ed7fbb0af7"
+      "sha256": "85e9f85a9df6d6250c9800d7d900257d162b236783c21bc5714735ed7fbb0af7",
+      "license": "Public Domain (US CDC / NCHS)",
+      "source_url": "https://wwwn.cdc.gov/nchs/nhanes/"
+    }
+  },
+  "synthetic_generators": {
+    "syn1": {
+      "license": "MIT (deterministic in-memory generator in libra/datasets.py)"
+    },
+    "cube_nm": {
+      "license": "MIT (deterministic in-memory generator in libra/datasets.py)"
     }
   }
 }

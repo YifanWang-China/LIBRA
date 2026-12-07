@@ -20,6 +20,8 @@ import torch
 
 from libra.baselines import (
     AACOkNNPolicy,
+    fit_eddi_cmi,
+    fit_libra_same_pred_v11,
     fit_official_dime,
     fit_official_fixed_mlp,
     fit_official_gdfs,
@@ -32,7 +34,7 @@ from libra.evaluation import evaluate_sequential_and_quota
 from libra.mnar import run_mnar_comparison
 
 REPO_ROOT = Path(__file__).resolve().parent
-ALL_PUBLIC_METHODS = ("LIBRA", "SEFA", "DIME", "GDFS", "AACO_kNN", "FixedMLP")
+ALL_PUBLIC_METHODS = ("LIBRA", "LIBRA_SamePred", "SEFA", "GDFS", "AACO_kNN", "DIME", "FixedMLP", "EDDI_CMI")
 
 
 def verify_bundled_data() -> None:
@@ -97,30 +99,38 @@ def run_public_suite(
             fixed_cache = None
             for method in methods:
                 use_cdf = True
+                m_seed = 1000 + 97 * int(seed)
                 if method == "LIBRA":
-                    agent = fit_libra_v11(split, seed=seed, device=device, double_q=True, epochs_pred=ep_p, epochs_policy=ep_q)
+                    agent = fit_libra_v11(split, seed=m_seed, device=device, double_q=True, epochs_pred=ep_p, epochs_policy=ep_q)
+                elif method == "LIBRA_SamePred":
+                    fixed_cache = fixed_cache or fit_official_fixed_mlp(split, seed=m_seed, device=device)
+                    agent = fit_libra_same_pred_v11(fixed_cache, split, seed=m_seed, double_q=True, epochs_q=14 if quick else 32)
+                    use_cdf = False
                 elif method == "SEFA":
-                    agent = fit_official_sefa(split, seed=seed, device=device)
+                    agent = fit_official_sefa(split, seed=m_seed, device=device)
                 elif method == "DIME":
-                    agent = fit_official_dime(split, seed=seed, device=device)
+                    agent = fit_official_dime(split, seed=m_seed, device=device)
                     use_cdf = False
                 elif method == "GDFS":
-                    agent = fit_official_gdfs(split, seed=seed, device=device)
+                    agent = fit_official_gdfs(split, seed=m_seed, device=device)
                     use_cdf = False
                 elif method == "FixedMLP":
-                    fixed_cache = fixed_cache or fit_official_fixed_mlp(split, seed=seed, device=device)
+                    fixed_cache = fixed_cache or fit_official_fixed_mlp(split, seed=m_seed, device=device)
                     agent = fixed_cache
                     use_cdf = False
                 elif method == "AACO_kNN":
-                    fixed_cache = fixed_cache or fit_official_fixed_mlp(split, seed=seed, device=device)
-                    agent = AACOkNNPolicy(fixed_cache, split, seed=seed)
+                    fixed_cache = fixed_cache or fit_official_fixed_mlp(split, seed=m_seed, device=device)
+                    agent = AACOkNNPolicy(fixed_cache, split, seed=m_seed)
+                    use_cdf = False
+                elif method == "EDDI_CMI":
+                    agent = fit_eddi_cmi(split, seed=m_seed, device=device, epochs=20 if quick else 55)
                     use_cdf = False
                 else:
                     raise ValueError(f"Unknown method {method!r}")
 
                 res = evaluate_sequential_and_quota(agent, split, device=device, split_seed=seed, use_cdf=use_cdf)
                 print(
-                    f"[PUBLIC] {ds:10s} seed={seed:2d} {method:10s} | Seq-AUC={res['seq_auc']:.4f} | "
+                    f"[PUBLIC] {ds:10s} seed={seed:2d} {method:14s} | Seq-AUC={res['seq_auc']:.4f} | "
                     f"Q50={res['shared_quota']['quotas']['q50']['metric']:.4f} | "
                     f"Final={res['final']:.4f} | {res['ms_per_sample']:.3f} ms/sample"
                 )
@@ -133,7 +143,8 @@ def run_mnar_suite(alphas: list[float], seeds: list[int], device: torch.device, 
         print(
             f"[MNAR] alpha={r['alpha']:.1f} seed={r['seed']} {r['method']:18s} | "
             f"World-A={r['world_a_final']:.4f} | World-B={r['world_b_final']:.4f} (+{r['world_b_gain']:.4f}) | "
-            f"Step-1 True={r['diag_step1_rate']:.1%} | Decoy={r['decoy_step1_rate']:.1%}"
+            f"Step-1 True={r['diag_step1_rate']:.1%} | Step-1 Decoy={r['decoy_step1_rate']:.1%} | "
+            f"All-Steps Decoy={r['decoy_all_steps_rate']:.2%}"
         )
 
 

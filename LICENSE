@@ -19,3 +19,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Third-Party Notices:
+- Files under `libra/third_party/sefa/` are adapted under the MIT License
+  (Copyright (c) 2025 Alexander Norcliffe; see `libra/third_party/sefa/LICENSE`).
+- Bundled public benchmark archives under `data/public_benchmarks/` remain subject
+  to their respective upstream open licenses (ODC-By v1.0 for PhysioNet Challenge 2012,
+  CC BY 4.0 for UCI Bank Marketing and UCI MiniBooNE, and Public Domain for
+  California Housing and CDC/NCHS NHANES), as documented in
+  `data/public_benchmarks/DATASET_MANIFEST.json`.

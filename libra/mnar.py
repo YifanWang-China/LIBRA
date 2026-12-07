@@ -12,9 +12,10 @@ Demonstrates Theorem 1A/1B (Martingale-Deconfounded Hajek-Bregman Decomposition)
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import auc as sk_auc, roc_auc_score
 import torch
 import torch.nn.functional as F
 
@@ -25,7 +26,7 @@ from libra.core import (
     calibrate_temperature_on_val,
     eval_metric,
 )
-from libra.datasets import _fit_transforms
+from libra.datasets import DATA_DIR, _fit_transforms
 
 
 @dataclass
@@ -164,6 +165,87 @@ def make_synthetic_mnar_ehr(
         X_clean_test_cdf=cc_te,
         M_clean_train=M_do_all[tr],
         M_clean_val=M_do_all[va],
+    )
+
+
+def make_physionet_semisynth_mnar(
+    seed: int = 5,
+    data_dir: Path | None = None,
+) -> CausalMNARBenchmark:
+    """Semi-synthetic PhysioNet 2012 MNAR benchmark (41 real ICU labs + 2 confounded decoys, alpha=3.47)."""
+    ddir = data_dir or DATA_DIR
+    npz = np.load(ddir / "physionet2012.npz")
+    X_raw, M_raw, y_raw = npz["X"].astype(np.float32), npz["M"].astype(np.float32), npz["y"].astype(np.int64)
+    rng_split = np.random.default_rng(2012 + 100 * seed)
+    perm = rng_split.permutation(len(X_raw))
+    X_raw, M_raw, y_raw = X_raw[perm], M_raw[perm], y_raw[perm]
+
+    rng_dec = np.random.default_rng(108900 + 97 * seed)
+    n_tot = len(X_raw)
+    decoys = rng_dec.normal(size=(n_tot, 2)).astype(np.float32)
+    p_dec = np.where(y_raw == 1, 0.85, 0.15)
+    m_dec = np.stack([rng_dec.binomial(1, p_dec), rng_dec.binomial(1, p_dec)], axis=1).astype(np.float32)
+
+    X_true = torch.from_numpy(np.concatenate([X_raw, decoys], axis=1))
+    M_obs = torch.from_numpy(np.concatenate([M_raw, m_dec], axis=1))
+    M_do = torch.from_numpy(np.concatenate([M_raw, np.ones_like(m_dec)], axis=1))
+    X_obs = X_true * M_obs
+    Y = torch.from_numpy(y_raw)
+
+    n_tr, n_va = int(0.6 * n_tot), int(0.2 * n_tot)
+    tr, va, te = slice(0, n_tr), slice(n_tr, n_tr + n_va), slice(n_tr + n_va, n_tot)
+    n_feat = X_true.shape[1]
+
+    s_tr, s_va, s_te_obs, c_tr, c_va, c_te_obs = _fit_transforms(
+        X_obs[tr], X_obs[va], X_obs[te], M_obs[tr], M_obs[va], M_obs[te],
+        num_con=n_feat, num_cat=0, seed=2012 + seed, size_normal=1e-5, ratio_uniform=0.05,
+    )
+    _, _, s_te_true, _, _, c_te_true = _fit_transforms(
+        X_obs[tr], X_obs[va], X_true[te], M_obs[tr], M_obs[va], M_do[te],
+        num_con=n_feat, num_cat=0, seed=2012 + seed, size_normal=1e-5, ratio_uniform=0.05,
+    )
+    sc_tr, sc_va, sc_te, cc_tr, cc_va, cc_te = _fit_transforms(
+        X_true[tr], X_true[va], X_true[te], M_do[tr], M_do[va], M_do[te],
+        num_con=n_feat, num_cat=0, seed=2012 + seed, size_normal=1e-5, ratio_uniform=0.05,
+    )
+
+    groups = tuple((j,) for j in range(n_feat))
+    return CausalMNARBenchmark(
+        name="physionet_semisynth_mnar",
+        alpha=3.47,
+        seed=seed,
+        metric="auroc",
+        num_free=0,
+        num_total=n_feat,
+        num_groups=n_feat,
+        groups=groups,
+        costs=np.ones(n_feat, dtype=np.float32),
+        max_budget=15,
+        true_diag_groups=tuple(range(n_feat - 2)),
+        spurious_groups=(n_feat - 2, n_feat - 1),
+        X_train_std=s_tr,
+        X_val_std=s_va,
+        X_train_cdf=c_tr,
+        X_val_cdf=c_va,
+        M_train_obs=M_obs[tr],
+        M_val_obs=M_obs[va],
+        y_train=Y[tr],
+        y_val=Y[va],
+        X_test_obs_std=s_te_obs,
+        X_test_obs_cdf=c_te_obs,
+        M_test_obs=M_obs[te],
+        X_test_true_std=s_te_true,
+        X_test_true_cdf=c_te_true,
+        M_test_do=M_do[te],
+        y_test=Y[te],
+        X_clean_train_std=sc_tr,
+        X_clean_val_std=sc_va,
+        X_clean_test_std=sc_te,
+        X_clean_train_cdf=cc_tr,
+        X_clean_val_cdf=cc_va,
+        X_clean_test_cdf=cc_te,
+        M_clean_train=M_do[tr],
+        M_clean_val=M_do[va],
     )
 
 
@@ -559,22 +641,28 @@ def evaluate_causal_mnar_worlds(
             auroc_curve.append(float(roc_auc_score(y_np, eval_probs(mf))))
 
         picks_arr = np.stack(picks_list, axis=1)
+        seq_auc = float(sk_auc(np.arange(bm.max_budget + 1), np.asarray(auroc_curve)) / max(1, bm.max_budget))
         return {
             "b0": auroc_curve[0],
             "final": auroc_curve[-1],
+            "seq_auc": seq_auc,
             "diag_k1_pct": float(100.0 * np.mean(np.isin(picks_arr[:, 0], list(diag_set)))),
             "spur_k1_pct": float(100.0 * np.mean(np.isin(picks_arr[:, 0], list(spur_set)))),
+            "spur_all_pct": float(100.0 * np.mean(np.isin(picks_arr, list(spur_set)))),
         }
 
     wa = rollout_world(xs_o, xc_o, md_o, gav_o, eval_clean=False)
     wb = rollout_world(xs_t, xc_t, md_do, gav_do, eval_clean=True)
     return {
+        "world_a_seq_auc": wa["seq_auc"],
+        "world_b_seq_auc": wb["seq_auc"],
         "world_a_final": wa["final"],
         "world_b_b0": wb["b0"],
         "world_b_final": wb["final"],
         "world_b_gain": wb["final"] - wb["b0"],
         "diag_step1_rate": wb["diag_k1_pct"] / 100.0,
         "decoy_step1_rate": wb["spur_k1_pct"] / 100.0,
+        "decoy_all_steps_rate": wb["spur_all_pct"] / 100.0,
     }
 
 

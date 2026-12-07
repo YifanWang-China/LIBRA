@@ -23,7 +23,7 @@
 
 ---
 
-> **TL;DR.** **LIBRA** (*Lagrangian Influence Bellman Resource Acquisition*) is a parameter-free, amortized reinforcement-learning framework for deciding **what** to measure, **when** to measure it, and **for whom** under strict resource budgets. By orthogonally separating true diagnostic information gain from missing-not-at-random (MNAR) clinician-ordering shortcuts, LIBRA achieves **0.0% uninformative decoy selection** under causal interventions, wins across **7 public benchmarks ($N=70$ blind runs)** at **6×–364× faster inference**, and reduces estimated ICU phlebotomy volume by **57.4%–80.4%** across **77 hospitals and 75,482 admissions** while preserving safety in spared zero-panel patients.
+> **TL;DR.** **LIBRA** (*Lagrangian Influence Bellman Resource Acquisition*) is a parameter-free, amortized reinforcement-learning framework for deciding **what** to measure, **when** to measure it, and **for whom** under strict resource budgets. By orthogonally separating true diagnostic information gain from missing-not-at-random (MNAR) clinician-ordering shortcuts, LIBRA achieves **0.0% uninformative decoy selection** under causal interventions, wins across **7 public benchmarks ($N=70$ blind runs)** at **6×–364× faster inference** than generative and non-parametric planners (`SEFA`, `AACO-kNN`, `EDDI-CMI`), and reduces estimated ICU phlebotomy volume by **57.4%–80.4%** across **77 hospitals and 75,482 admissions** while preserving safety in spared zero-panel patients.
 
 ---
 
@@ -34,7 +34,7 @@
 | **Public Active-Acquisition Benchmarks** | 7 datasets × 10 blind seeds ($N=70$ runs) vs. `SEFA`, `DIME`, `GDFS`, `AACO-kNN`, `EDDI-CMI`, `FixedMLP` | **#1 Macro Seq-AUC (`0.7670`)** & **#1 Shared-Quota Q50 (`0.6597`)**; beats all 7 baselines after Holm–Bonferroni correction ($P \le 0.00231$); **85.3%** of Q50 gain comes from cross-patient triage |
 | **Controlled Causal MNAR Intervention** | Synthetic EHR ($\alpha \in \{0,1,2,3\}$) & PhysioNet Semi-Synth (`World A` log vs. `World B` `do(acquire)`) | Four strong baselines collapse in `World B` (picking uninformative decoys **80.3%–100%** at step 1); **LIBRA selects 0.0% decoys** (`AUROC = 0.8100`) |
 | **Multicentre Clinical Blood Stewardship** | 77 hospitals, 75,482 ICU admissions (`Fuwai Hospital` 2022→2023 + `MIMIC-IV` + 14 unseen `eICU` hospitals) | **-57.4% to -80.4%** estimated phlebotomy volume (`8.52 → 1.67 ml/window` on Fuwai; `7.51 → 1.98 ml` on MIMIC-CVICU) with `#1` single-seed AUROC & AUPRC across all 4 tasks at $B=1.0$ |
-| **Safety & Multiplicity Audit** | Validation-locked $\tau_{90}$ across `34.3%–43.2%` spared ($0\text{ ml}$) windows; 18 families (326 tests) | Missed-event rate matches `FullOracle` (`< 0.8 / 1,000` difference, $P \ge 0.100$); **185/326** tests remain significant after Holm–Bonferroni correction |
+| **Safety & Multiplicity Audit** | Validation-locked $\tau_{90}$ across `34.3%–43.2%` spared ($0\text{ ml}$) windows; 18 families (326 tests) | No statistically significant excess missed events vs. `FullOracle` (`-2.51` to `+1.74` per 1,000 windows across 4 tasks, all $P \ge 0.100$); **185/326** tests remain significant after Holm–Bonferroni correction |
 
 ---
 
@@ -105,22 +105,34 @@ print(f"Seq-AUC={metrics['seq_auc']:.4f} | Q50={metrics['shared_quota']['quotas'
 <summary><b>Click to expand: N = 70 Pooled Public Benchmarks & Causal MNAR World-B Tables</b></summary>
 
 ### 7 Public Benchmarks × 10 Blind Seeds ($N = 70$ Paired Runs)
-| Method | Macro Seq-AUC | Macro Q50 | Macro Final | Inference Time |
-| :--- | :---: | :---: | :---: | :---: |
-| **LIBRA (Ours)** | **0.7670** | **0.6597** | **0.8625** | **0.28 ms** |
-| SEFA (ICML'25) | 0.7637 | 0.6409 | 0.8588 | 1.67 ms |
-| GDFS (ICML'23) | 0.7556 | 0.6258 | 0.8511 | 0.44 ms |
-| AACO-kNN (ICML'24) | 0.7514 | 0.6313 | 0.8485 | 35.1 ms |
-| DIME (ICLR'24) | 0.7429 | 0.6143 | 0.8380 | 0.45 ms |
-| EDDI-CMI (ICML'19) | 0.7347 | 0.6203 | 0.8439 | 101.6 ms |
-| FixedMLP | 0.7330 | 0.6152 | 0.8383 | 0.14 ms |
+| Method | Macro Seq-AUC | Macro Q25 | Macro Q50 | Macro Q75 | Macro Final | Sequential Latency (ms / 1k) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **LIBRA (Ours)** | **0.7670** | **0.6305** | **0.6597** | **0.6816** | **0.8625** | **32.51 (1.00×)** |
+| SEFA (ICML'25) | 0.7637 | 0.6117 | 0.6413 | 0.6639 | 0.8552 | 195.19 (6.00×) |
+| GDFS (ICML'23) | 0.7565 | 0.5649 | 0.5945 | 0.6218 | 0.8461 | 17.28 (0.53×) |
+| LIBRA (frozen pred.) | 0.7543 | 0.6178 | 0.6467 | 0.6695 | 0.8486 | 20.53 (0.63×) |
+| AACO-kNN (ICML'24) | 0.7301 | 0.6119 | 0.6430 | 0.6671 | 0.8175 | 4,095.74 (126.0×) |
+| DIME (ICLR'24) | 0.7249 | 0.5826 | 0.6137 | 0.6400 | 0.7775 | 20.59 (0.63×) |
+| FixedMLP | 0.7195 | 0.6041 | 0.6329 | 0.6576 | 0.7828 | 16.21 (0.50×) |
+| EDDI-CMI (ICML'19) | 0.7174 | 0.6023 | 0.6266 | 0.6445 | 0.8143 | 11,842.71 (364.3×) |
 
-### Causal MNAR Intervention ($\alpha = 3.0$, Identical Stage-1 Predictor)
-| Policy | World-A Retrospective AUROC | World-B Interventional AUROC | Step-1 Decoy Rate |
+### Causal MNAR Intervention (World A Observational vs. World B `do(acquire)`)
+
+**(a) Semi-Synthetic PhysioNet ($\alpha = 3.47$, Clean Reference Predictor)**
+| Policy | World-A Seq-AUC | World-B Seq-AUC | Step-1 Decoy Rate |
 | :--- | :---: | :---: | :---: |
-| **LIBRA (Deconfounded)** | 0.761 | **0.8100** | **0.0%** |
-| LIBRA (NoDeconf) | 0.785 | 0.7640 | 80.3% |
-| DIME Policy | 0.791 | 0.7285 | 100.0% |
+| **LIBRA (Deconfounded)** | 0.8081 | **0.7956** | **0.0%** |
+| LIBRA (w/o deconf.) | 0.9229 | 0.7731 | 80.3% |
+| GDFS | 0.9241 | 0.7478 | 100.0% |
+| DIME | 0.9378 | 0.7205 | 100.0% |
+| FixedMLP | 0.9425 | 0.7510 | 100.0% |
+
+**(b) Synthetic EHR ($\alpha = 3.0$, Identical Frozen Stage-1 Predictor)**
+| Policy | World-A Terminal AUROC | World-B Terminal AUROC | All-Steps Decoy Rate |
+| :--- | :---: | :---: | :---: |
+| **LIBRA (Deconfounded)** | 0.7600 | **0.8100** | **0.00%** |
+| LIBRA (w/o deconf.) | 0.7789 | 0.7640 | 25.49% |
+| DIME Policy | 0.7875 | 0.7285 | 44.93% (Step-1: 66.25%) |
 
 </details>
 
@@ -143,7 +155,9 @@ LIBRA/
 │   └── libra_pipeline_overview.svg    # Three-pillar architecture schematic
 ├── data/public_benchmarks/            # Bundled lossless .npz benchmarks + SHA-256 manifest
 ├── libra/
+│   ├── __init__.py                    # Public API exports
 │   ├── core.py                        # Predictor, ExactFunctionalInfluence, Double-Q Bellman, Allocator
+│   ├── baselines.py                   # SEFA, DIME, GDFS, AACO-kNN, EDDI-CMI, FixedMLP, LIBRA_SamePred
 │   ├── datasets.py                    # Offline benchmark loaders & deterministic generators
 │   ├── preprocessing.py               # Standardizer & VectorEmpiricalCDF
 │   ├── evaluation.py                  # Sequential AFA & Shared-Quota harness
@@ -164,7 +178,7 @@ LIBRA/
 ```bibtex
 @article{wang2026libra,
   title   = {Deconfounded Bellman planning for budgeted active feature acquisition in clinical decision support},
-  author  = {Wang, Yifan and Li, Yiming and Zhou, Zhou and Li, Chenzhong},
+  author  = {Wang, Yifan and Lin, Yahui and Jiang, Maowei and Li, Wenke and Ai, Hongfeng and Gou, Shuangquan and Zhang, Duo and Liu, Shan and Jiang, Cheng and Liu, Hong and Chen, Zujun and Zhou, Zhou and Li, Chenzhong},
   year    = {2026},
   url     = {https://github.com/YifanWang-China/LIBRA}
 }

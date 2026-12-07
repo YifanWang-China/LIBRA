@@ -2,8 +2,8 @@
 
 Demonstrates LIBRA's clinical workflow without any patient-level data:
   - 4 always-observed bedside vitals (cols 0..3, zero acquisition cost, present at B=0.00).
-  - 4 unequal-cost organ laboratory panels (cols 4..11: Blood Gas 0.95 ml, Chemistry/Renal 3.50 ml,
-    CBC 2.00 ml, Coagulation/Inflammation 2.70 ml; routine full = 9.15 ml/window).
+  - 4 unequal-cost organ laboratory panels (cols 4..11: Blood Gas 1.50 ml, Chemistry/Renal 3.50 ml,
+    CBC 2.00 ml, Coagulation/Inflammation 2.70 ml; routine full = 9.70 ml/window).
   - Two-round Lagrangian ward allocation across B in {0.0, 0.5, 1.0, 2.0}.
   - Validation-locked tau_90 sensitivity audit on the spared zero-panel subpopulation (O_i = emptyset).
 """
@@ -19,7 +19,7 @@ from libra.mnar import CausalMNARBenchmark, _fit_predictor_core, fit_libra_polic
 
 PANEL_NAMES = ("BloodGas", "Chemistry_Renal", "CBC", "Coag_Inflamm")
 PANEL_COSTS = np.array([1.00, 1.25, 1.00, 1.50], dtype=np.float32)
-PANEL_BLOOD_ML = np.array([0.95, 3.50, 2.00, 2.70], dtype=np.float32)
+PANEL_BLOOD_ML = np.array([1.50, 3.50, 2.00, 2.70], dtype=np.float32)
 
 
 def _generate_synthetic_icu_ward(n_train: int = 4000, n_val: int = 1200, n_test: int = 2000, seed: int = 42) -> CausalMNARBenchmark:
@@ -39,7 +39,7 @@ def _generate_synthetic_icu_ward(n_train: int = 4000, n_val: int = 1200, n_test:
         p_ord = 1.0 / (1.0 + np.exp(-(0.8 * u_lat - 0.2 * pi)))
         ordered = rng.binomial(1, p_ord).astype(np.float32)
         for c in cols:
-            m[:n_train + n_val, c] = ordered[:n_train + n_val]
+            m[:, c] = ordered
 
     X_t = torch.from_numpy(x * m)
     Y_t = torch.from_numpy(y)

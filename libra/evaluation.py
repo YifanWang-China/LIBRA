@@ -35,12 +35,13 @@ def evaluate_sequential_and_quota(
     agent: Any,
     split,
     device: torch.device,
-    split_seed: int = 5,
+    split_seed: int | None = None,
     use_cdf: bool = True,
     quota_fractions: tuple[float, ...] = (0.25, 0.50, 0.75),
 ) -> dict[str, Any]:
     """Evaluate an agent on both Sequential AFA (k=0..B_max) and Shared-Quota Cohort Triage."""
     assert split.X_test_std is not None and split.y_test is not None and split.M_test is not None
+    actual_split_seed = int(getattr(split, "split_seed", 5) if split_seed is None else split_seed)
     xs = split.X_test_std.to(device)
     xc = (split.X_test_cdf if use_cdf else split.X_test_std).to(device)
     md = split.M_test.to(device)
@@ -77,7 +78,7 @@ def evaluate_sequential_and_quota(
     seq_auc = float(sk_auc(np.arange(split.max_budget + 1), np.asarray(seq_curve)) / max(1, split.max_budget))
 
     # Shared-quota cohort triage from heterogeneous partial baseline context, ranked by `priority`
-    mg_base = make_baseline_partial_context(split.M_test, split.groups, seed=split_seed, max_init_groups=3).to(device)
+    mg_base = make_baseline_partial_context(split.M_test, split.groups, seed=7000 + actual_split_seed, max_init_groups=3).to(device)
     mf_base = groups_to_feat_mask(mg_base, split.groups, n_feat) * md
     b0_metric = eval_metric(_predict(mf_base), yt, split.metric)
 

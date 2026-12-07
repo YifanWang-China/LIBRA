@@ -1,5 +1,17 @@
 """LIBRA: Lagrangian Influence Bellman Resource Acquisition."""
 
+from libra.baselines import (
+    AACOkNNPolicy,
+    EDDICMIPolicy,
+    LIBRASamePredPolicy,
+    OfficialBaselinePolicy,
+    fit_eddi_cmi,
+    fit_libra_same_pred_v11,
+    fit_official_dime,
+    fit_official_fixed_mlp,
+    fit_official_gdfs,
+    fit_official_sefa,
+)
 from libra.core import (
     DualScaleCrossResPredictor,
     ExactFunctionalInfluence,
@@ -25,4 +37,14 @@ __all__ = [
     "fit_libra_v11",
     "allocate_shared_quota_two_round",
     "evaluate_sequential_and_quota",
+    "AACOkNNPolicy",
+    "EDDICMIPolicy",
+    "LIBRASamePredPolicy",
+    "OfficialBaselinePolicy",
+    "fit_eddi_cmi",
+    "fit_libra_same_pred_v11",
+    "fit_official_dime",
+    "fit_official_fixed_mlp",
+    "fit_official_gdfs",
+    "fit_official_sefa",
 ]

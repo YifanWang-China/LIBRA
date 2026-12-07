@@ -30,7 +30,7 @@
   <text class="m" x="379" y="56" text-anchor="middle" fill="#FFFFFF">THEOREM 1</text>
   <text class="h" x="332" y="84">Hajek-Bregman Deconf.</text>
   <text class="p" x="332" y="106">• Predicts conditional centroid</text>
-  <text class="p" x="332" y="124">  p_bar_g = E[p(X_Oug) | x_O, M_g=1]</text>
+  <text class="p" x="342" y="124">p_bar_g = E[p(X_{O ∪ {g}}) | x_O, M_g=1]</text>
   <text class="p" x="332" y="142">• Strips MNAR mask-selection bias</text>
   <text class="p" x="332" y="160">• Exact AUROC/Acc proper score</text>
   <rect x="332" y="182" width="218" height="34" rx="8" fill="#FFFFFF" stroke="#9ED3C5"/>
@@ -62,8 +62,8 @@
   <text class="m" x="953" y="56" text-anchor="middle" fill="#FFFFFF">THEOREM 3</text>
   <text class="h" x="906" y="84">Lagrangian Triage</text>
   <text class="p" x="906" y="106">• Rank (i,g) by Q / c_g</text>
-  <text class="p" x="906" y="124">• 2-round adaptive ward</text>
-  <text class="p" x="906" y="142">  allocation (B &gt;= 0.75)</text>
+  <text class="p" x="906" y="124">• 2-pass adaptive ward</text>
+  <text class="p" x="916" y="142">allocation (B &gt;= 0.75)</text>
   <text class="p" x="906" y="160">• Val-locked tau_90 audit</text>
   <rect x="906" y="182" width="156" height="34" rx="8" fill="#FFFFFF" stroke="#CBB7D6"/>
   <text class="m" x="984" y="203" text-anchor="middle" fill="#6E4D7C">-57% to -80% Blood</text>

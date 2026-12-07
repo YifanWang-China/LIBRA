@@ -44,16 +44,10 @@
         0%, 100% { opacity: 0.45; transform: scale(0.92); }
         50% { opacity: 1; transform: scale(1.15); }
       }
-      @keyframes barGrow1 { 0%, 100% { width: 118px; } 50% { width: 134px; } }
-      @keyframes barGrow2 { 0%, 100% { width: 84px; } 50% { width: 98px; } }
-      @keyframes barGrow3 { 0%, 100% { width: 46px; } 50% { width: 58px; } }
       .float-slow { animation: floatSlow 4.2s ease-in-out infinite; }
-      .scale-beam { transform-origin: 600px 214px; animation: scaleTilt 4.8s ease-in-out infinite; }
+      .scale-beam { transform-box: view-box; transform-origin: 600px 214px; animation: scaleTilt 4.8s ease-in-out infinite; }
       .ecg-line { stroke-dasharray: 240; animation: ecgSweep 2.8s linear infinite; }
       .pulse-dot { transform-box: fill-box; transform-origin: center; animation: pulseDot 2.0s ease-in-out infinite; }
-      .bar-1 { animation: barGrow1 3.6s ease-in-out infinite; }
-      .bar-2 { animation: barGrow2 3.6s ease-in-out infinite 0.4s; }
-      .bar-3 { animation: barGrow3 3.6s ease-in-out infinite 0.8s; }
     </style>
   </defs>
 
@@ -130,7 +124,7 @@
 
     <!-- Bottom Pill -->
     <rect x="18" y="176" width="294" height="18" rx="9" fill="#194B43"/>
-    <text class="mono-text" x="165" y="189" text-anchor="middle" font-size="10" fill="#9EE8D8">Safe at tau_90: Missed Delta &lt; 0.8 / 1,000</text>
+    <text class="mono-text" x="165" y="189" text-anchor="middle" font-size="10" fill="#9EE8D8">Safe at tau_90: Excess &lt;= +1.74 / 1k (P &gt;= 0.10)</text>
   </g>
 
   <!-- CENTER CARD: Cartoon/Vector LIBRA Deconfounded Balance Scale -->
@@ -183,17 +177,23 @@
     <g transform="translate(18, 62)">
       <text class="mono-text" x="0" y="12" font-size="10" fill="#DCE9F8">Panel 1 (ABG)</text>
       <rect x="96" y="2" width="198" height="13" rx="6.5" fill="#1C334D"/>
-      <rect class="bar-1" x="96" y="2" width="134" height="13" rx="6.5" fill="url(#jadeGrad)"/>
+      <rect x="96" y="2" width="134" height="13" rx="6.5" fill="url(#jadeGrad)">
+        <animate attributeName="width" values="118;134;118" dur="3.6s" repeatCount="indefinite"/>
+      </rect>
       <text class="mono-text" x="242" y="12" font-size="9.5" fill="#7CD9C5">Q_k / c_1</text>
 
       <text class="mono-text" x="0" y="38" font-size="10" fill="#DCE9F8">Panel 2 (Renal)</text>
       <rect x="96" y="28" width="198" height="13" rx="6.5" fill="#1C334D"/>
-      <rect class="bar-2" x="96" y="28" width="96" height="13" rx="6.5" fill="#4F779E"/>
+      <rect x="96" y="28" width="96" height="13" rx="6.5" fill="#4F779E">
+        <animate attributeName="width" values="84;98;84" dur="3.6s" begin="0.4s" repeatCount="indefinite"/>
+      </rect>
       <text class="mono-text" x="242" y="38" font-size="9.5" fill="#9AB5D1">Q_k / c_2</text>
 
       <text class="mono-text" x="0" y="64" font-size="10" fill="#DCE9F8">Panel 3 (CBC)</text>
       <rect x="96" y="54" width="198" height="13" rx="6.5" fill="#1C334D"/>
-      <rect class="bar-3" x="96" y="54" width="54" height="13" rx="6.5" fill="#8C6D4F"/>
+      <rect x="96" y="54" width="54" height="13" rx="6.5" fill="#8C6D4F">
+        <animate attributeName="width" values="46;58;46" dur="3.6s" begin="0.8s" repeatCount="indefinite"/>
+      </rect>
       <text class="mono-text" x="242" y="64" font-size="9.5" fill="#CBB59D">Q_k / c_3</text>
 
       <text class="mono-text" x="0" y="90" font-size="10" fill="#F2B8A8">Decoy (MNAR)</text>
