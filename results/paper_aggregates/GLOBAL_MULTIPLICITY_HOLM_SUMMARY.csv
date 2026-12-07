@@ -1,0 +1,327 @@
+source,comparison,endpoint,raw_p,family,family_size_m,holm_adjusted_p,significant_holm_005
+Exp109_Seeds5_9,LIBRA_v11 vs FixedMLP,Macro_SeqAUC_t,0.0005774729774809,Public_Seeds5_9_Macro_SeqAUC_t,7,0.0017324189324427002,True
+Exp109_Seeds5_9,LIBRA_v11 vs EDDI_CMI,Macro_SeqAUC_t,1.068795683425917e-06,Public_Seeds5_9_Macro_SeqAUC_t,7,7.481569783981419e-06,True
+Exp109_Seeds5_9,LIBRA_v11 vs GDFS,Macro_SeqAUC_t,1.1161255811289024e-05,Public_Seeds5_9_Macro_SeqAUC_t,7,5.580627905644512e-05,True
+Exp109_Seeds5_9,LIBRA_v11 vs DIME,Macro_SeqAUC_t,0.004262854260913,Public_Seeds5_9_Macro_SeqAUC_t,7,0.008525708521826,True
+Exp109_Seeds5_9,LIBRA_v11 vs AACO_kNN,Macro_SeqAUC_t,0.000129077283912,Public_Seeds5_9_Macro_SeqAUC_t,7,0.000516309135648,True
+Exp109_Seeds5_9,LIBRA_v11 vs SEFA,Macro_SeqAUC_t,0.0057779132820393,Public_Seeds5_9_Macro_SeqAUC_t,7,0.008525708521826,True
+Exp109_Seeds5_9,LIBRA_v11 vs LIBRA_v11_SamePred,Macro_SeqAUC_t,1.6467781559777095e-06,Public_Seeds5_9_Macro_SeqAUC_t,7,9.880668935866257e-06,True
+Exp109_Seeds5_9,LIBRA_v11 vs FixedMLP,Macro_SeqAUC_Wilcoxon,3.83937731385231e-07,Public_Seeds5_9_Macro_SeqAUC_Wilcoxon,7,8.672941476106644e-07,True
+Exp109_Seeds5_9,LIBRA_v11 vs EDDI_CMI,Macro_SeqAUC_Wilcoxon,1.1641532182693479e-10,Public_Seeds5_9_Macro_SeqAUC_Wilcoxon,7,8.149072527885435e-10,True
+Exp109_Seeds5_9,LIBRA_v11 vs GDFS,Macro_SeqAUC_Wilcoxon,2.168235369026661e-07,Public_Seeds5_9_Macro_SeqAUC_Wilcoxon,7,8.672941476106644e-07,True
+Exp109_Seeds5_9,LIBRA_v11 vs DIME,Macro_SeqAUC_Wilcoxon,2.168235369026661e-07,Public_Seeds5_9_Macro_SeqAUC_Wilcoxon,7,8.672941476106644e-07,True
+Exp109_Seeds5_9,LIBRA_v11 vs AACO_kNN,Macro_SeqAUC_Wilcoxon,1.920852810144424e-09,Public_Seeds5_9_Macro_SeqAUC_Wilcoxon,7,1.1525116860866543e-08,True
+Exp109_Seeds5_9,LIBRA_v11 vs SEFA,Macro_SeqAUC_Wilcoxon,0.0070222186041064,Public_Seeds5_9_Macro_SeqAUC_Wilcoxon,7,0.0070222186041064,True
+Exp109_Seeds5_9,LIBRA_v11 vs LIBRA_v11_SamePred,Macro_SeqAUC_Wilcoxon,2.1595042198896408e-08,Public_Seeds5_9_Macro_SeqAUC_Wilcoxon,7,1.0797521099448204e-07,True
+Exp109_Seeds5_9,LIBRA_v11 vs FixedMLP,Macro_Q50_t,7.611242370447653e-11,Public_Seeds5_9_Macro_Q50_t,7,3.044496948179061e-10,True
+Exp109_Seeds5_9,LIBRA_v11 vs EDDI_CMI,Macro_Q50_t,5.318466307761518e-10,Public_Seeds5_9_Macro_Q50_t,7,1.5955398923284553e-09,True
+Exp109_Seeds5_9,LIBRA_v11 vs GDFS,Macro_Q50_t,5.8898772606835736e-12,Public_Seeds5_9_Macro_Q50_t,7,3.533926356410144e-11,True
+Exp109_Seeds5_9,LIBRA_v11 vs DIME,Macro_Q50_t,4.2425195735107226e-13,Public_Seeds5_9_Macro_Q50_t,7,2.9697637014575057e-12,True
+Exp109_Seeds5_9,LIBRA_v11 vs AACO_kNN,Macro_Q50_t,1.8493072231683831e-09,Public_Seeds5_9_Macro_Q50_t,7,3.6986144463367662e-09,True
+Exp109_Seeds5_9,LIBRA_v11 vs SEFA,Macro_Q50_t,5.578379148960571e-11,Public_Seeds5_9_Macro_Q50_t,7,2.789189574480285e-10,True
+Exp109_Seeds5_9,LIBRA_v11 vs LIBRA_v11_SamePred,Macro_Q50_t,1.734397576007509e-08,Public_Seeds5_9_Macro_Q50_t,7,1.734397576007509e-08,True
+Exp111_Seeds10_14,LIBRA_v11 vs FixedMLP,Macro_SeqAUC_t,0.0005742304956003,Public_Seeds10_14_Macro_SeqAUC_t,7,0.0017226914868008999,True
+Exp111_Seeds10_14,LIBRA_v11 vs EDDI_CMI,Macro_SeqAUC_t,1.3780165810749286e-06,Public_Seeds10_14_Macro_SeqAUC_t,7,9.6461160675245e-06,True
+Exp111_Seeds10_14,LIBRA_v11 vs GDFS,Macro_SeqAUC_t,0.0001669183627552,Public_Seeds10_14_Macro_SeqAUC_t,7,0.0008345918137759999,True
+Exp111_Seeds10_14,LIBRA_v11 vs DIME,Macro_SeqAUC_t,0.0033720901593853,Public_Seeds10_14_Macro_SeqAUC_t,7,0.0067441803187706,True
+Exp111_Seeds10_14,LIBRA_v11 vs AACO_kNN,Macro_SeqAUC_t,0.0002374495673068,Public_Seeds10_14_Macro_SeqAUC_t,7,0.0009497982692272,True
+Exp111_Seeds10_14,LIBRA_v11 vs SEFA,Macro_SeqAUC_t,0.1405076165386906,Public_Seeds10_14_Macro_SeqAUC_t,7,0.1405076165386906,False
+Exp111_Seeds10_14,LIBRA_v11 vs LIBRA_v11_SamePred,Macro_SeqAUC_t,1.018511640493375e-05,Public_Seeds10_14_Macro_SeqAUC_t,7,6.11106984296025e-05,True
+Exp111_Seeds10_14,LIBRA_v11 vs FixedMLP,Macro_SeqAUC_Wilcoxon,7.843656931072474e-06,Public_Seeds10_14_Macro_SeqAUC_Wilcoxon,7,2.353097079321742e-05,True
+Exp111_Seeds10_14,LIBRA_v11 vs EDDI_CMI,Macro_SeqAUC_Wilcoxon,1.1641532182693479e-10,Public_Seeds10_14_Macro_SeqAUC_Wilcoxon,7,8.149072527885435e-10,True
+Exp111_Seeds10_14,LIBRA_v11 vs GDFS,Macro_SeqAUC_Wilcoxon,1.606979640200734e-05,Public_Seeds10_14_Macro_SeqAUC_Wilcoxon,7,3.213959280401468e-05,True
+Exp111_Seeds10_14,LIBRA_v11 vs DIME,Macro_SeqAUC_Wilcoxon,5.096138920634985e-06,Public_Seeds10_14_Macro_SeqAUC_Wilcoxon,7,2.038455568253994e-05,True
+Exp111_Seeds10_14,LIBRA_v11 vs AACO_kNN,Macro_SeqAUC_Wilcoxon,4.435423761606216e-08,Public_Seeds10_14_Macro_SeqAUC_Wilcoxon,7,2.6612542569637293e-07,True
+Exp111_Seeds10_14,LIBRA_v11 vs SEFA,Macro_SeqAUC_Wilcoxon,0.1683733132085763,Public_Seeds10_14_Macro_SeqAUC_Wilcoxon,7,0.1683733132085763,False
+Exp111_Seeds10_14,LIBRA_v11 vs LIBRA_v11_SamePred,Macro_SeqAUC_Wilcoxon,4.435423761606216e-08,Public_Seeds10_14_Macro_SeqAUC_Wilcoxon,7,2.6612542569637293e-07,True
+Exp111_Seeds10_14,LIBRA_v11 vs FixedMLP,Macro_Q50_t,2.8328310631850057e-10,Public_Seeds10_14_Macro_Q50_t,7,1.416415531592503e-09,True
+Exp111_Seeds10_14,LIBRA_v11 vs EDDI_CMI,Macro_Q50_t,3.419305757981849e-09,Public_Seeds10_14_Macro_Q50_t,7,1.0251664392864264e-08,True
+Exp111_Seeds10_14,LIBRA_v11 vs GDFS,Macro_Q50_t,1.4895920057773352e-11,Public_Seeds10_14_Macro_Q50_t,7,1.0427144040441347e-10,True
+Exp111_Seeds10_14,LIBRA_v11 vs DIME,Macro_Q50_t,1.4173531916800047e-10,Public_Seeds10_14_Macro_Q50_t,7,8.504119150080029e-10,True
+Exp111_Seeds10_14,LIBRA_v11 vs AACO_kNN,Macro_Q50_t,2.4825507760150752e-09,Public_Seeds10_14_Macro_Q50_t,7,9.930203104060301e-09,True
+Exp111_Seeds10_14,LIBRA_v11 vs SEFA,Macro_Q50_t,3.417221464288088e-09,Public_Seeds10_14_Macro_Q50_t,7,1.0251664392864264e-08,True
+Exp111_Seeds10_14,LIBRA_v11 vs LIBRA_v11_SamePred,Macro_Q50_t,6.966390023438971e-07,Public_Seeds10_14_Macro_Q50_t,7,6.966390023438971e-07,True
+Exp111_Pooled_N70,LIBRA_v11 vs FixedMLP,Macro_SeqAUC_t,8.564528491796248e-07,Public_Pooled_N70_Macro_SeqAUC_t,7,2.5693585475388743e-06,True
+Exp111_Pooled_N70,LIBRA_v11 vs EDDI_CMI,Macro_SeqAUC_t,4.026389105471986e-12,Public_Pooled_N70_Macro_SeqAUC_t,7,2.81847237383039e-11,True
+Exp111_Pooled_N70,LIBRA_v11 vs GDFS,Macro_SeqAUC_t,6.301337420074898e-09,Public_Pooled_N70_Macro_SeqAUC_t,7,3.150668710037449e-08,True
+Exp111_Pooled_N70,LIBRA_v11 vs DIME,Macro_SeqAUC_t,3.50341978705032e-05,Public_Pooled_N70_Macro_SeqAUC_t,7,7.00683957410064e-05,True
+Exp111_Pooled_N70,LIBRA_v11 vs AACO_kNN,Macro_SeqAUC_t,8.229520422080101e-08,Public_Pooled_N70_Macro_SeqAUC_t,7,3.2918081688320404e-07,True
+Exp111_Pooled_N70,LIBRA_v11 vs SEFA,Macro_SeqAUC_t,0.0023052812108077,Public_Pooled_N70_Macro_SeqAUC_t,7,0.0023052812108077,True
+Exp111_Pooled_N70,LIBRA_v11 vs LIBRA_v11_SamePred,Macro_SeqAUC_t,4.83124525576857e-11,Public_Pooled_N70_Macro_SeqAUC_t,7,2.898747153461142e-10,True
+Exp111_Pooled_N70,LIBRA_v11 vs FixedMLP,Macro_SeqAUC_Wilcoxon,9.801792768891463e-10,Public_Pooled_N70_Macro_SeqAUC_Wilcoxon,7,2.9405378306674387e-09,True
+Exp111_Pooled_N70,LIBRA_v11 vs EDDI_CMI,Macro_SeqAUC_Wilcoxon,4.052971671441498e-13,Public_Pooled_N70_Macro_SeqAUC_Wilcoxon,7,2.8370801700090486e-12,True
+Exp111_Pooled_N70,LIBRA_v11 vs GDFS,Macro_SeqAUC_Wilcoxon,1.266109308207604e-09,Public_Pooled_N70_Macro_SeqAUC_Wilcoxon,7,2.9405378306674387e-09,True
+Exp111_Pooled_N70,LIBRA_v11 vs DIME,Macro_SeqAUC_Wilcoxon,5.037111368399261e-10,Public_Pooled_N70_Macro_SeqAUC_Wilcoxon,7,2.0148445473597043e-09,True
+Exp111_Pooled_N70,LIBRA_v11 vs AACO_kNN,Macro_SeqAUC_Wilcoxon,5.541720394367391e-12,Public_Pooled_N70_Macro_SeqAUC_Wilcoxon,7,3.325032236620435e-11,True
+Exp111_Pooled_N70,LIBRA_v11 vs SEFA,Macro_SeqAUC_Wilcoxon,0.0040230621107147,Public_Pooled_N70_Macro_SeqAUC_Wilcoxon,7,0.0040230621107147,True
+Exp111_Pooled_N70,LIBRA_v11 vs LIBRA_v11_SamePred,Macro_SeqAUC_Wilcoxon,1.0659049623255836e-11,Public_Pooled_N70_Macro_SeqAUC_Wilcoxon,7,5.329524811627918e-11,True
+Exp111_Pooled_N70,LIBRA_v11 vs FixedMLP,Macro_Q50_t,6.222235831268569e-20,Public_Pooled_N70_Macro_Q50_t,7,3.1111179156342842e-19,True
+Exp111_Pooled_N70,LIBRA_v11 vs EDDI_CMI,Macro_Q50_t,5.95977216310864e-18,Public_Pooled_N70_Macro_Q50_t,7,1.787931648932592e-17,True
+Exp111_Pooled_N70,LIBRA_v11 vs GDFS,Macro_Q50_t,3.76182482647012e-22,Public_Pooled_N70_Macro_Q50_t,7,2.633277378529084e-21,True
+Exp111_Pooled_N70,LIBRA_v11 vs DIME,Macro_Q50_t,1.6043337712930886e-21,Public_Pooled_N70_Macro_Q50_t,7,9.626002627758531e-21,True
+Exp111_Pooled_N70,LIBRA_v11 vs AACO_kNN,Macro_Q50_t,1.1662050717726421e-17,Public_Pooled_N70_Macro_Q50_t,7,2.3324101435452842e-17,True
+Exp111_Pooled_N70,LIBRA_v11 vs SEFA,Macro_Q50_t,7.277359676511026e-19,Public_Pooled_N70_Macro_Q50_t,7,2.9109438706044104e-18,True
+Exp111_Pooled_N70,LIBRA_v11 vs LIBRA_v11_SamePred,Macro_Q50_t,4.7105146697986316e-14,Public_Pooled_N70_Macro_Q50_t,7,4.7105146697986316e-14,True
+Exp106,fuwai_decompensation: LIBRA vs Routine_BloodGas,pat_auroc_boot_p,0.114,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs Routine_BloodGas,pat_auprc_boot_p,0.198,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs Routine_ChemRenal,pat_auroc_boot_p,0.166,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs Routine_ChemRenal,pat_auprc_boot_p,0.324,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs FixedMLP,pat_auroc_boot_p,0.14,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs FixedMLP,pat_auprc_boot_p,0.568,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs EDDI_CMI,pat_auroc_boot_p,0.14,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs EDDI_CMI,pat_auprc_boot_p,0.41,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs GDFS,pat_auroc_boot_p,0.934,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs GDFS,pat_auprc_boot_p,0.278,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs DIME,pat_auroc_boot_p,0.218,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs DIME,pat_auprc_boot_p,0.436,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs AACO_kNN,pat_auroc_boot_p,0.814,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs AACO_kNN,pat_auprc_boot_p,0.36,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs SEFA,pat_auroc_boot_p,0.168,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_decompensation: LIBRA vs SEFA,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,fuwai_aki_6_72h: LIBRA vs Routine_BloodGas,pat_auroc_boot_p,0.706,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs Routine_BloodGas,pat_auprc_boot_p,0.962,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs Routine_ChemRenal,pat_auroc_boot_p,0.764,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs Routine_ChemRenal,pat_auprc_boot_p,0.9,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs FixedMLP,pat_auroc_boot_p,0.69,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs FixedMLP,pat_auprc_boot_p,0.908,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs EDDI_CMI,pat_auroc_boot_p,0.218,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs EDDI_CMI,pat_auprc_boot_p,0.518,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs GDFS,pat_auroc_boot_p,0.17,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs GDFS,pat_auprc_boot_p,0.972,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs DIME,pat_auroc_boot_p,0.024,Clinical_Exp106_PatientBoot,64,0.768,False
+Exp106,fuwai_aki_6_72h: LIBRA vs DIME,pat_auprc_boot_p,0.2,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs AACO_kNN,pat_auroc_boot_p,0.65,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs AACO_kNN,pat_auprc_boot_p,0.786,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,fuwai_aki_6_72h: LIBRA vs SEFA,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,fuwai_aki_6_72h: LIBRA vs SEFA,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,mimic_cvicu: LIBRA vs Routine_BloodGas,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,mimic_cvicu: LIBRA vs Routine_BloodGas,pat_auprc_boot_p,0.002,Clinical_Exp106_PatientBoot,64,0.076,False
+Exp106,mimic_cvicu: LIBRA vs Routine_ChemRenal,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,mimic_cvicu: LIBRA vs Routine_ChemRenal,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,mimic_cvicu: LIBRA vs FixedMLP,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,mimic_cvicu: LIBRA vs FixedMLP,pat_auprc_boot_p,0.002,Clinical_Exp106_PatientBoot,64,0.076,False
+Exp106,mimic_cvicu: LIBRA vs EDDI_CMI,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,mimic_cvicu: LIBRA vs EDDI_CMI,pat_auprc_boot_p,0.002,Clinical_Exp106_PatientBoot,64,0.076,False
+Exp106,mimic_cvicu: LIBRA vs GDFS,pat_auroc_boot_p,0.2,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,mimic_cvicu: LIBRA vs GDFS,pat_auprc_boot_p,0.11,Clinical_Exp106_PatientBoot,64,1.0,False
+Exp106,mimic_cvicu: LIBRA vs DIME,pat_auroc_boot_p,0.004,Clinical_Exp106_PatientBoot,64,0.136,False
+Exp106,mimic_cvicu: LIBRA vs DIME,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,mimic_cvicu: LIBRA vs AACO_kNN,pat_auroc_boot_p,0.024,Clinical_Exp106_PatientBoot,64,0.768,False
+Exp106,mimic_cvicu: LIBRA vs AACO_kNN,pat_auprc_boot_p,0.006,Clinical_Exp106_PatientBoot,64,0.198,False
+Exp106,mimic_cvicu: LIBRA vs SEFA,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,mimic_cvicu: LIBRA vs SEFA,pat_auprc_boot_p,0.002,Clinical_Exp106_PatientBoot,64,0.076,False
+Exp106,eicu_multicenter: LIBRA vs Routine_BloodGas,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs Routine_BloodGas,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs Routine_ChemRenal,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs Routine_ChemRenal,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs FixedMLP,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs FixedMLP,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs EDDI_CMI,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs EDDI_CMI,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs GDFS,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs GDFS,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs DIME,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs DIME,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs AACO_kNN,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs AACO_kNN,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs SEFA,pat_auroc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs SEFA,pat_auprc_boot_p,0.0,Clinical_Exp106_PatientBoot,64,0.0,True
+Exp106,eicu_multicenter: LIBRA vs Routine_BloodGas,hosp_auroc_boot_p,0.006,Clinical_Exp106_eICU_HospBoot,8,0.018000000000000002,True
+Exp106,eicu_multicenter: LIBRA vs Routine_ChemRenal,hosp_auroc_boot_p,0.002,Clinical_Exp106_eICU_HospBoot,8,0.014,True
+Exp106,eicu_multicenter: LIBRA vs FixedMLP,hosp_auroc_boot_p,0.004,Clinical_Exp106_eICU_HospBoot,8,0.016,True
+Exp106,eicu_multicenter: LIBRA vs EDDI_CMI,hosp_auroc_boot_p,0.05,Clinical_Exp106_eICU_HospBoot,8,0.088,False
+Exp106,eicu_multicenter: LIBRA vs GDFS,hosp_auroc_boot_p,0.0,Clinical_Exp106_eICU_HospBoot,8,0.0,True
+Exp106,eicu_multicenter: LIBRA vs DIME,hosp_auroc_boot_p,0.002,Clinical_Exp106_eICU_HospBoot,8,0.014,True
+Exp106,eicu_multicenter: LIBRA vs AACO_kNN,hosp_auroc_boot_p,0.044,Clinical_Exp106_eICU_HospBoot,8,0.088,False
+Exp106,eicu_multicenter: LIBRA vs SEFA,hosp_auroc_boot_p,0.002,Clinical_Exp106_eICU_HospBoot,8,0.014,True
+Exp107,fuwai_decompensation: LIBRA_Pol vs Random_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,fuwai_decompensation: LIBRA_Pol vs Random_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,fuwai_decompensation: LIBRA_Pol vs Routine_BloodGas_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,fuwai_decompensation: LIBRA_Pol vs Routine_BloodGas_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,fuwai_decompensation: LIBRA_Pol vs Routine_ChemRenal_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,fuwai_decompensation: LIBRA_Pol vs Routine_ChemRenal_SameStrong,pat_auprc_boot_p,0.03,Clinical_Exp107_SameStrong,48,0.54,False
+Exp107,fuwai_decompensation: LIBRA_Pol vs GreedyStatic_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,fuwai_decompensation: LIBRA_Pol vs GreedyStatic_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,fuwai_decompensation: LIBRA_Pol vs DIME_Policy_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,fuwai_decompensation: LIBRA_Pol vs DIME_Policy_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,fuwai_decompensation: LIBRA_Pol vs AACO_kNN_SameStrong,pat_auroc_boot_p,0.19,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_decompensation: LIBRA_Pol vs AACO_kNN_SameStrong,pat_auprc_boot_p,0.97,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs Random_SameStrong,pat_auroc_boot_p,0.688,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs Random_SameStrong,pat_auprc_boot_p,0.614,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs Routine_BloodGas_SameStrong,pat_auroc_boot_p,0.758,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs Routine_BloodGas_SameStrong,pat_auprc_boot_p,0.816,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs Routine_ChemRenal_SameStrong,pat_auroc_boot_p,0.33,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs Routine_ChemRenal_SameStrong,pat_auprc_boot_p,0.572,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs GreedyStatic_SameStrong,pat_auroc_boot_p,0.392,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs GreedyStatic_SameStrong,pat_auprc_boot_p,0.454,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs DIME_Policy_SameStrong,pat_auroc_boot_p,0.762,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs DIME_Policy_SameStrong,pat_auprc_boot_p,0.448,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs AACO_kNN_SameStrong,pat_auroc_boot_p,0.024,Clinical_Exp107_SameStrong,48,0.456,False
+Exp107,fuwai_aki_6_72h: LIBRA_Pol vs AACO_kNN_SameStrong,pat_auprc_boot_p,0.126,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,mimic_cvicu: LIBRA_Pol vs Random_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,mimic_cvicu: LIBRA_Pol vs Random_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,mimic_cvicu: LIBRA_Pol vs Routine_BloodGas_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,mimic_cvicu: LIBRA_Pol vs Routine_BloodGas_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,mimic_cvicu: LIBRA_Pol vs Routine_ChemRenal_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,mimic_cvicu: LIBRA_Pol vs Routine_ChemRenal_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,mimic_cvicu: LIBRA_Pol vs GreedyStatic_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,mimic_cvicu: LIBRA_Pol vs GreedyStatic_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,mimic_cvicu: LIBRA_Pol vs DIME_Policy_SameStrong,pat_auroc_boot_p,0.098,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,mimic_cvicu: LIBRA_Pol vs DIME_Policy_SameStrong,pat_auprc_boot_p,0.566,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,mimic_cvicu: LIBRA_Pol vs AACO_kNN_SameStrong,pat_auroc_boot_p,0.34,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,mimic_cvicu: LIBRA_Pol vs AACO_kNN_SameStrong,pat_auprc_boot_p,0.802,Clinical_Exp107_SameStrong,48,1.0,False
+Exp107,eicu_multicenter: LIBRA_Pol vs Random_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,eicu_multicenter: LIBRA_Pol vs Random_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,eicu_multicenter: LIBRA_Pol vs Routine_BloodGas_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,eicu_multicenter: LIBRA_Pol vs Routine_BloodGas_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,eicu_multicenter: LIBRA_Pol vs Routine_ChemRenal_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,eicu_multicenter: LIBRA_Pol vs Routine_ChemRenal_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,eicu_multicenter: LIBRA_Pol vs GreedyStatic_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,eicu_multicenter: LIBRA_Pol vs GreedyStatic_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,eicu_multicenter: LIBRA_Pol vs DIME_Policy_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,eicu_multicenter: LIBRA_Pol vs DIME_Policy_SameStrong,pat_auprc_boot_p,0.006,Clinical_Exp107_SameStrong,48,0.12,False
+Exp107,eicu_multicenter: LIBRA_Pol vs AACO_kNN_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp107,eicu_multicenter: LIBRA_Pol vs AACO_kNN_SameStrong,pat_auprc_boot_p,0.0,Clinical_Exp107_SameStrong,48,0.0,True
+Exp110_PartA,eicu_multicenter: OnPolicy vs DIME_Policy_SameStrong,pat_auroc_boot_p,0.032,Clinical_Exp110_PartA_Forensics,12,0.256,False
+Exp110_PartA,eicu_multicenter: Deconf vs DIME_Policy_SameStrong,pat_auroc_boot_p,0.08,Clinical_Exp110_PartA_Forensics,12,0.56,False
+Exp110_PartA,eicu_multicenter: OnPolicy vs LIBRA_NoDeconf_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp110_PartA_Forensics,12,0.0,True
+Exp110_PartA,eicu_multicenter: Deconf vs LIBRA_NoDeconf_SameStrong,pat_auroc_boot_p,0.0,Clinical_Exp110_PartA_Forensics,12,0.0,True
+Exp110_PartA,eicu_multicenter: OnPolicy vs LIBRA_Deconf_SameStrong,pat_auroc_boot_p,0.094,Clinical_Exp110_PartA_Forensics,12,0.5640000000000001,False
+Exp110_PartA,eicu_multicenter: Deconf vs LIBRA_OnPolicy_Deconf_SameStrong,pat_auroc_boot_p,0.122,Clinical_Exp110_PartA_Forensics,12,0.61,False
+Exp110_PartA,mimic_cvicu: OnPolicy vs DIME_Policy_SameStrong,pat_auroc_boot_p,0.002,Clinical_Exp110_PartA_Forensics,12,0.02,True
+Exp110_PartA,mimic_cvicu: Deconf vs DIME_Policy_SameStrong,pat_auroc_boot_p,0.008,Clinical_Exp110_PartA_Forensics,12,0.07200000000000001,False
+Exp110_PartA,mimic_cvicu: OnPolicy vs LIBRA_NoDeconf_SameStrong,pat_auroc_boot_p,0.458,Clinical_Exp110_PartA_Forensics,12,1.0,False
+Exp110_PartA,mimic_cvicu: Deconf vs LIBRA_NoDeconf_SameStrong,pat_auroc_boot_p,0.402,Clinical_Exp110_PartA_Forensics,12,1.0,False
+Exp110_PartA,mimic_cvicu: OnPolicy vs LIBRA_Deconf_SameStrong,pat_auroc_boot_p,0.762,Clinical_Exp110_PartA_Forensics,12,1.0,False
+Exp110_PartA,mimic_cvicu: Deconf vs LIBRA_OnPolicy_Deconf_SameStrong,pat_auroc_boot_p,0.814,Clinical_Exp110_PartA_Forensics,12,1.0,False
+Exp107_Transfer,mimic_to_eicu: LIBRA vs FixedMLP,pat_auroc_boot_p,0.0,Transfer_Exp107_B100,14,0.0,True
+Exp107_Transfer,mimic_to_eicu: LIBRA vs SEFA,pat_auroc_boot_p,0.0,Transfer_Exp107_B100,14,0.0,True
+Exp107_Transfer,mimic_to_eicu: LIBRA vs DIME,pat_auroc_boot_p,0.0,Transfer_Exp107_B100,14,0.0,True
+Exp107_Transfer,mimic_to_eicu: LIBRA vs GDFS,pat_auroc_boot_p,0.0,Transfer_Exp107_B100,14,0.0,True
+Exp107_Transfer,mimic_to_eicu: LIBRA vs Routine_BloodGas_SameStrong,pat_auroc_boot_p,0.0,Transfer_Exp107_B100,14,0.0,True
+Exp107_Transfer,mimic_to_eicu: LIBRA vs AACO_kNN_SameStrong,pat_auroc_boot_p,0.982,Transfer_Exp107_B100,14,0.982,False
+Exp107_Transfer,mimic_to_eicu: LIBRA vs LIBRA_Policy_SameStrong,pat_auroc_boot_p,0.146,Transfer_Exp107_B100,14,0.292,False
+Exp107_Transfer,eicu_to_mimic: LIBRA vs FixedMLP,pat_auroc_boot_p,0.0,Transfer_Exp107_B100,14,0.0,True
+Exp107_Transfer,eicu_to_mimic: LIBRA vs SEFA,pat_auroc_boot_p,0.0,Transfer_Exp107_B100,14,0.0,True
+Exp107_Transfer,eicu_to_mimic: LIBRA vs DIME,pat_auroc_boot_p,0.0,Transfer_Exp107_B100,14,0.0,True
+Exp107_Transfer,eicu_to_mimic: LIBRA vs GDFS,pat_auroc_boot_p,0.076,Transfer_Exp107_B100,14,0.22799999999999998,False
+Exp107_Transfer,eicu_to_mimic: LIBRA vs Routine_BloodGas_SameStrong,pat_auroc_boot_p,0.0,Transfer_Exp107_B100,14,0.0,True
+Exp107_Transfer,eicu_to_mimic: LIBRA vs AACO_kNN_SameStrong,pat_auroc_boot_p,0.0,Transfer_Exp107_B100,14,0.0,True
+Exp107_Transfer,eicu_to_mimic: LIBRA vs LIBRA_Policy_SameStrong,pat_auroc_boot_p,0.034,Transfer_Exp107_B100,14,0.136,False
+Exp110_StdAbl,mimic_to_eicu DIME_Policy_SameStrong: UnlabTgtStd vs RawStd,paired_p_auroc,0.2766508504006649,Transfer_Exp110_StdAblation,12,0.8299525512019947,False
+Exp110_StdAbl,mimic_to_eicu LIBRA_Deconf_SameStrong: UnlabTgtStd vs RawStd,paired_p_auroc,0.1795792814004467,Transfer_Exp110_StdAblation,12,0.7183171256017868,False
+Exp110_StdAbl,mimic_to_eicu LIBRA_OnPolicy_Deconf_SameStrong: UnlabTgtStd vs RawStd,paired_p_auroc,0.0906351247501441,Transfer_Exp110_StdAblation,12,0.4531756237507205,False
+Exp110_StdAbl,mimic_to_eicu FixedMLP: UnlabTgtStd vs RawStd,paired_p_auroc,0.0339323005760259,Transfer_Exp110_StdAblation,12,0.2035938034561554,False
+Exp110_StdAbl,mimic_to_eicu SEFA: UnlabTgtStd vs RawStd,paired_p_auroc,0.0192934358762983,Transfer_Exp110_StdAblation,12,0.13505405113408808,False
+Exp110_StdAbl,mimic_to_eicu LIBRA: UnlabTgtStd vs RawStd,paired_p_auroc,0.0097645091636364,Transfer_Exp110_StdAblation,12,0.092518979534233,False
+Exp110_StdAbl,eicu_to_mimic DIME_Policy_SameStrong: UnlabTgtStd vs RawStd,paired_p_auroc,0.0063564740408093,Transfer_Exp110_StdAblation,12,0.0762776884897116,False
+Exp110_StdAbl,eicu_to_mimic LIBRA_Deconf_SameStrong: UnlabTgtStd vs RawStd,paired_p_auroc,0.0104442448483473,Transfer_Exp110_StdAblation,12,0.092518979534233,False
+Exp110_StdAbl,eicu_to_mimic LIBRA_OnPolicy_Deconf_SameStrong: UnlabTgtStd vs RawStd,paired_p_auroc,0.0092518979534233,Transfer_Exp110_StdAblation,12,0.092518979534233,False
+Exp110_StdAbl,eicu_to_mimic FixedMLP: UnlabTgtStd vs RawStd,paired_p_auroc,0.318980263063412,Transfer_Exp110_StdAblation,12,0.8299525512019947,False
+Exp110_StdAbl,eicu_to_mimic SEFA: UnlabTgtStd vs RawStd,paired_p_auroc,0.5639924275081949,Transfer_Exp110_StdAblation,12,0.8299525512019947,False
+Exp110_StdAbl,eicu_to_mimic LIBRA: UnlabTgtStd vs RawStd,paired_p_auroc,0.0082890275412663,Transfer_Exp110_StdAblation,12,0.0911793029539293,False
+Exp108_Synth,alpha=2.0: Deconf vs FixedMLP,worldB_kfinal_p,0.3899150099776648,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Synth,alpha=2.0: Deconf vs FixedMLP,worldB_q50_p,0.5025923161674712,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Synth,alpha=2.0: Deconf vs SEFA,worldB_kfinal_p,0.0490124753948431,MNAR_Exp108_CausalInterventions,36,0.7841996063174896,False
+Exp108_Synth,alpha=2.0: Deconf vs SEFA,worldB_q50_p,0.0174156840866416,MNAR_Exp108_CausalInterventions,36,0.33089799764619043,False
+Exp108_Synth,alpha=2.0: Deconf vs DIME,worldB_kfinal_p,0.0004535951166986,MNAR_Exp108_CausalInterventions,36,0.0126851695183332,True
+Exp108_Synth,alpha=2.0: Deconf vs DIME,worldB_q50_p,0.0004530417685119,MNAR_Exp108_CausalInterventions,36,0.0126851695183332,True
+Exp108_Synth,alpha=2.0: Deconf vs GDFS,worldB_kfinal_p,3.168466438123274e-05,MNAR_Exp108_CausalInterventions,36,0.0010772785889619132,True
+Exp108_Synth,alpha=2.0: Deconf vs GDFS,worldB_q50_p,0.0005050650324818,MNAR_Exp108_CausalInterventions,36,0.013131690844526799,True
+Exp108_Synth,alpha=2.0: Deconf vs AACO_kNN,worldB_kfinal_p,0.9323414136558412,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Synth,alpha=2.0: Deconf vs AACO_kNN,worldB_q50_p,0.8062108755511277,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Synth,alpha=2.0: Deconf vs LIBRA_NoDeconfound,worldB_kfinal_p,0.077912318569876,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Synth,alpha=2.0: Deconf vs LIBRA_NoDeconfound,worldB_q50_p,0.2627177178148819,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Synth,alpha=3.0: Deconf vs FixedMLP,worldB_kfinal_p,0.0708033120565755,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Synth,alpha=3.0: Deconf vs FixedMLP,worldB_q50_p,0.4349107493542191,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Synth,alpha=3.0: Deconf vs SEFA,worldB_kfinal_p,0.0402377246625542,MNAR_Exp108_CausalInterventions,36,0.6840413192634214,False
+Exp108_Synth,alpha=3.0: Deconf vs SEFA,worldB_q50_p,0.0210959232391652,MNAR_Exp108_CausalInterventions,36,0.3797266183049736,False
+Exp108_Synth,alpha=3.0: Deconf vs DIME,worldB_kfinal_p,2.0312646616753e-05,MNAR_Exp108_CausalInterventions,36,0.0007109426315863549,True
+Exp108_Synth,alpha=3.0: Deconf vs DIME,worldB_q50_p,9.08806706668745e-05,MNAR_Exp108_CausalInterventions,36,0.002908181461339984,True
+Exp108_Synth,alpha=3.0: Deconf vs GDFS,worldB_kfinal_p,4.21485696239058e-05,MNAR_Exp108_CausalInterventions,36,0.0013909027975888915,True
+Exp108_Synth,alpha=3.0: Deconf vs GDFS,worldB_q50_p,6.6020727308961065e-06,MNAR_Exp108_CausalInterventions,36,0.00023767461831225985,True
+Exp108_Synth,alpha=3.0: Deconf vs AACO_kNN,worldB_kfinal_p,0.0985820544607346,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Synth,alpha=3.0: Deconf vs AACO_kNN,worldB_q50_p,0.3689129175094077,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Synth,alpha=3.0: Deconf vs LIBRA_NoDeconfound,worldB_kfinal_p,0.0001848245680393,MNAR_Exp108_CausalInterventions,36,0.0055447370411789995,True
+Exp108_Synth,alpha=3.0: Deconf vs LIBRA_NoDeconfound,worldB_q50_p,0.2083128693733213,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Physio,PhysioNet: Deconf vs FixedMLP,worldB_seq_p,0.003327744535157,MNAR_Exp108_CausalInterventions,36,0.069882635238297,False
+Exp108_Physio,PhysioNet: Deconf vs FixedMLP,worldB_q50_p,0.0001206611951706,MNAR_Exp108_CausalInterventions,36,0.0037404970502886,True
+Exp108_Physio,PhysioNet: Deconf vs SEFA,worldB_seq_p,0.2200686322563705,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Physio,PhysioNet: Deconf vs SEFA,worldB_q50_p,0.1286396619269849,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Physio,PhysioNet: Deconf vs DIME,worldB_seq_p,0.0007342188080826,MNAR_Exp108_CausalInterventions,36,0.0176212513939824,True
+Exp108_Physio,PhysioNet: Deconf vs DIME,worldB_q50_p,0.0002893081288866,MNAR_Exp108_CausalInterventions,36,0.0083899357377114,True
+Exp108_Physio,PhysioNet: Deconf vs GDFS,worldB_seq_p,0.0133658256544257,MNAR_Exp108_CausalInterventions,36,0.267316513088514,False
+Exp108_Physio,PhysioNet: Deconf vs GDFS,worldB_q50_p,0.0005297525851432,MNAR_Exp108_CausalInterventions,36,0.01324381462858,True
+Exp108_Physio,PhysioNet: Deconf vs AACO_kNN,worldB_seq_p,0.2307720569397048,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Physio,PhysioNet: Deconf vs AACO_kNN,worldB_q50_p,0.3392892870115897,MNAR_Exp108_CausalInterventions,36,1.0,False
+Exp108_Physio,PhysioNet: Deconf vs LIBRA_NoDeconfound,worldB_seq_p,0.0011249458452642,MNAR_Exp108_CausalInterventions,36,0.0247488085958124,True
+Exp108_Physio,PhysioNet: Deconf vs LIBRA_NoDeconfound,worldB_q50_p,0.0008445230679696,MNAR_Exp108_CausalInterventions,36,0.0194240305633008,True
+Exp110_PartC,synth_mnar_a2.0 a=2.0: Deconf vs DIME_Policy_SameStrong,worldB_kfinal_p,0.113699974124114,MNAR_Exp110_SameStrong,9,0.454799896496456,False
+Exp110_PartC,synth_mnar_a2.0 a=2.0: Deconf vs LIBRA_NoDeconf_SameStrong,worldB_kfinal_p,0.0803139851900289,MNAR_Exp110_SameStrong,9,0.4015699259501445,False
+Exp110_PartC,synth_mnar_a2.0 a=2.0: Deconf vs LIBRA_OnPolicy_Deconf_SameStrong,worldB_kfinal_p,0.4000593759579769,MNAR_Exp110_SameStrong,9,0.942509902401,False
+Exp110_PartC,synth_mnar_a3.0 a=3.0: Deconf vs DIME_Policy_SameStrong,worldB_kfinal_p,0.00031209776399,MNAR_Exp110_SameStrong,9,0.00249678211192,True
+Exp110_PartC,synth_mnar_a3.0 a=3.0: Deconf vs LIBRA_NoDeconf_SameStrong,worldB_kfinal_p,0.0001798138180714,MNAR_Exp110_SameStrong,9,0.0016183243626426,True
+Exp110_PartC,synth_mnar_a3.0 a=3.0: Deconf vs LIBRA_OnPolicy_Deconf_SameStrong,worldB_kfinal_p,0.3503596210082009,MNAR_Exp110_SameStrong,9,0.942509902401,False
+Exp110_PartC,physionet_semisynth_mnar a=3.47: Deconf vs DIME_Policy_SameStrong,worldB_kfinal_p,0.0210790078495379,MNAR_Exp110_SameStrong,9,0.1475530549467653,False
+Exp110_PartC,physionet_semisynth_mnar a=3.47: Deconf vs LIBRA_NoDeconf_SameStrong,worldB_kfinal_p,0.314169967467,MNAR_Exp110_SameStrong,9,0.942509902401,False
+Exp110_PartC,physionet_semisynth_mnar a=3.47: Deconf vs LIBRA_OnPolicy_Deconf_SameStrong,worldB_kfinal_p,0.0501132027519224,MNAR_Exp110_SameStrong,9,0.3006792165115344,False
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs StrongPred_B0,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs StrongPred_Routine_BloodGas_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs StrongPred_GreedyStatic_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs StrongPred_LIBRA_B050,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs StrongPred_FullOracle,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs LGBM_B0,pat_auroc_boot_p,0.006,Clinical_Exp112_GBDT_And_Safety,60,0.156,False
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs LGBM_Routine_BloodGas_B100,pat_auroc_boot_p,0.296,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs LGBM_GreedyStatic_B100,pat_auroc_boot_p,0.16,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs LGBM_LIBRA_Routed_B100,pat_auroc_boot_p,0.996,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs LGBM_FullOracle,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs XGB_B0,pat_auroc_boot_p,0.038,Clinical_Exp112_GBDT_And_Safety,60,0.836,False
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs XGB_Routine_BloodGas_B100,pat_auroc_boot_p,0.312,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs XGB_GreedyStatic_B100,pat_auroc_boot_p,0.35,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs XGB_LIBRA_Routed_B100,pat_auroc_boot_p,0.934,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_decompensation: StrongPred_LIBRA_B100 vs XGB_FullOracle,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs StrongPred_B0,pat_auroc_boot_p,0.028,Clinical_Exp112_GBDT_And_Safety,60,0.644,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs StrongPred_Routine_BloodGas_B100,pat_auroc_boot_p,0.878,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs StrongPred_GreedyStatic_B100,pat_auroc_boot_p,0.708,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs StrongPred_LIBRA_B050,pat_auroc_boot_p,0.17,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs StrongPred_FullOracle,pat_auroc_boot_p,0.746,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs LGBM_B0,pat_auroc_boot_p,0.654,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs LGBM_Routine_BloodGas_B100,pat_auroc_boot_p,0.878,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs LGBM_GreedyStatic_B100,pat_auroc_boot_p,0.878,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs LGBM_LIBRA_Routed_B100,pat_auroc_boot_p,0.986,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs LGBM_FullOracle,pat_auroc_boot_p,0.158,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs XGB_B0,pat_auroc_boot_p,0.926,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs XGB_Routine_BloodGas_B100,pat_auroc_boot_p,0.82,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs XGB_GreedyStatic_B100,pat_auroc_boot_p,0.822,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs XGB_LIBRA_Routed_B100,pat_auroc_boot_p,0.956,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,fuwai_aki_6_72h: StrongPred_LIBRA_B100 vs XGB_FullOracle,pat_auroc_boot_p,0.602,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs StrongPred_B0,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs StrongPred_Routine_BloodGas_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs StrongPred_GreedyStatic_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs StrongPred_LIBRA_B050,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs StrongPred_FullOracle,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs LGBM_B0,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs LGBM_Routine_BloodGas_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs LGBM_GreedyStatic_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs LGBM_LIBRA_Routed_B100,pat_auroc_boot_p,0.008,Clinical_Exp112_GBDT_And_Safety,60,0.192,False
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs LGBM_FullOracle,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs XGB_B0,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs XGB_Routine_BloodGas_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs XGB_GreedyStatic_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs XGB_LIBRA_Routed_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,mimic_cvicu: StrongPred_LIBRA_B100 vs XGB_FullOracle,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs StrongPred_B0,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs StrongPred_Routine_BloodGas_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs StrongPred_GreedyStatic_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs StrongPred_LIBRA_B050,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs StrongPred_FullOracle,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs LGBM_B0,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs LGBM_Routine_BloodGas_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs LGBM_GreedyStatic_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs LGBM_LIBRA_Routed_B100,pat_auroc_boot_p,0.106,Clinical_Exp112_GBDT_And_Safety,60,1.0,False
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs LGBM_FullOracle,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs XGB_B0,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs XGB_Routine_BloodGas_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs XGB_GreedyStatic_B100,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs XGB_LIBRA_Routed_B100,pat_auroc_boot_p,0.006,Clinical_Exp112_GBDT_And_Safety,60,0.156,False
+Exp112_SafetyGBDT,eicu_multicenter: StrongPred_LIBRA_B100 vs XGB_FullOracle,pat_auroc_boot_p,0.0,Clinical_Exp112_GBDT_And_Safety,60,0.0,True

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use LIBRA in your research, please cite the paper and software repository."
+title: "Deconfounded Bellman planning for budgeted active feature acquisition in clinical decision support"
+authors:
+  - family-names: "Wang"
+    given-names: "Yifan"
+  - family-names: "Zhou"
+    given-names: "Zhou"
+  - family-names: "Li"
+    given-names: "Chenzhong"
+repository-code: "https://github.com/YifanWang-China/LIBRA"
+license: "MIT"
+version: "1.0.0"

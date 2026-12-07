@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="100%" height="100%" role="img" aria-label="LIBRA Animated Header Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142942"/>
+      <stop offset="52%" stop-color="#1E3B5C"/>
+      <stop offset="100%" stop-color="#183A3B"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D18624"/>
+      <stop offset="50%" stop-color="#F2B857"/>
+      <stop offset="100%" stop-color="#D18624"/>
+    </linearGradient>
+    <linearGradient id="jadeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#48B89F"/>
+      <stop offset="100%" stop-color="#247868"/>
+    </linearGradient>
+    <linearGradient id="bloodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E06246"/>
+      <stop offset="100%" stop-color="#A83622"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <style>
+      .title-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 800; letter-spacing: 5px; }
+      .sub-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 500; }
+      .mono-text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 700; }
+      .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 13px; fill: #F8F6F1; }
+      .card-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 500; font-size: 11px; fill: #B8C7D9; }
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4px); }
+      }
+      @keyframes scaleTilt {
+        0%, 100% { transform: rotate(-3.5deg); }
+        50% { transform: rotate(3.5deg); }
+      }
+      @keyframes ecgSweep {
+        0% { stroke-dashoffset: 240; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 0.45; transform: scale(0.92); }
+        50% { opacity: 1; transform: scale(1.15); }
+      }
+      @keyframes barGrow1 { 0%, 100% { width: 118px; } 50% { width: 134px; } }
+      @keyframes barGrow2 { 0%, 100% { width: 84px; } 50% { width: 98px; } }
+      @keyframes barGrow3 { 0%, 100% { width: 46px; } 50% { width: 58px; } }
+      .float-slow { animation: floatSlow 4.2s ease-in-out infinite; }
+      .scale-beam { transform-origin: 600px 214px; animation: scaleTilt 4.8s ease-in-out infinite; }
+      .ecg-line { stroke-dasharray: 240; animation: ecgSweep 2.8s linear infinite; }
+      .pulse-dot { transform-box: fill-box; transform-origin: center; animation: pulseDot 2.0s ease-in-out infinite; }
+      .bar-1 { animation: barGrow1 3.6s ease-in-out infinite; }
+      .bar-2 { animation: barGrow2 3.6s ease-in-out infinite 0.4s; }
+      .bar-3 { animation: barGrow3 3.6s ease-in-out infinite 0.8s; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="1192" height="372" rx="22" fill="url(#bgGrad)" stroke="#335882" stroke-width="2"/>
+
+  <!-- Subtle architectural grid dots -->
+  <g opacity="0.12" fill="#E8EEF5">
+    <circle cx="48" cy="36" r="2"/><circle cx="88" cy="36" r="2"/><circle cx="128" cy="36" r="2"/>
+    <circle cx="1072" cy="36" r="2"/><circle cx="1112" cy="36" r="2"/><circle cx="1152" cy="36" r="2"/>
+    <circle cx="48" cy="344" r="2"/><circle cx="1152" cy="344" r="2"/>
+  </g>
+
+  <!-- Header Title -->
+  <g transform="translate(600, 56)" text-anchor="middle">
+    <text class="title-text" x="0" y="0" font-size="40" fill="url(#goldGrad)" filter="url(#softGlow)">LIBRA</text>
+    <text class="sub-text" x="0" y="25" font-size="14.5" fill="#E9EFF6">
+      Deconfounded Bellman Planning for Budgeted Active Feature Acquisition
+    </text>
+  </g>
+
+  <!-- Pill Badges Row -->
+  <g transform="translate(600, 102)" text-anchor="middle">
+    <rect x="-348" y="-12" width="166" height="22" rx="11" fill="#23456E" stroke="#5682B4" stroke-width="1"/>
+    <text class="mono-text" x="-265" y="3" font-size="10.5" fill="#DCE9F8">0.0% MNAR DECOY</text>
+
+    <rect x="-166" y="-12" width="168" height="22" rx="11" fill="#1E5F53" stroke="#48B89F" stroke-width="1"/>
+    <text class="mono-text" x="-82" y="3" font-size="10.5" fill="#D8F5EE">-57% to -80% BLOOD</text>
+
+    <rect x="18" y="-12" width="164" height="22" rx="11" fill="#5A3F16" stroke="#E6B268" stroke-width="1"/>
+    <text class="mono-text" x="100" y="3" font-size="10.5" fill="#FCEAD0">6x-364x FASTER</text>
+
+    <rect x="198" y="-12" width="150" height="22" rx="11" fill="#463253" stroke="#AF96BC" stroke-width="1"/>
+    <text class="mono-text" x="273" y="3" font-size="10.5" fill="#F0E6F7">77 HOSPITALS</text>
+  </g>
+
+  <!-- LEFT CARD: Cartoon ICU Monitor & Blood Stewardship -->
+  <g transform="translate(36, 134)">
+    <rect x="0" y="0" width="330" height="206" rx="16" fill="#102238" fill-opacity="0.88" stroke="#2F557F" stroke-width="1.5"/>
+    <text class="card-title" x="18" y="26">Clinical Blood Stewardship</text>
+    <text class="card-sub" x="18" y="43">Fuwai + MIMIC-IV + eICU (75,482 ICU stays)</text>
+
+    <!-- Stylized ICU Monitor -->
+    <rect x="18" y="58" width="136" height="84" rx="10" fill="#0B1929" stroke="#356878" stroke-width="1.5"/>
+    <circle class="pulse-dot" cx="30" cy="70" r="3.5" fill="#48B89F"/>
+    <text class="mono-text" x="40" y="74" font-size="10" fill="#7CD9C5">ICU MONITOR</text>
+    <path class="ecg-line" d="M 24 108 L 48 108 L 55 96 L 61 120 L 68 80 L 76 126 L 83 108 L 106 108 L 114 98 L 122 108 L 146 108" fill="none" stroke="#48B89F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="mono-text" x="28" y="133" font-size="9.5" fill="#9EB4CA">Spared: 34%-43% 0-ml</text>
+
+    <!-- Cartoon Blood Tube 1: Routine (8.52 ml) -->
+    <g transform="translate(178, 60)">
+      <rect x="6" y="0" width="26" height="8" rx="2" fill="#C45138"/>
+      <rect x="8" y="8" width="22" height="72" rx="11" fill="#1C334D" stroke="#8CA8C4" stroke-width="1.5"/>
+      <rect x="10" y="20" width="18" height="58" rx="9" fill="url(#bloodGrad)"/>
+      <text class="mono-text" x="19" y="96" text-anchor="middle" font-size="10" fill="#F2B8A8">8.52 ml</text>
+      <text class="card-sub" x="19" y="109" text-anchor="middle">Routine</text>
+    </g>
+
+    <!-- Arrow -->
+    <path d="M 225 98 L 245 98" stroke="#F2B857" stroke-width="2.2" stroke-linecap="round"/>
+    <polygon points="244,93 253,98 244,103" fill="#F2B857"/>
+
+    <!-- Cartoon Blood Tube 2: LIBRA (1.67 ml) -->
+    <g class="float-slow" transform="translate(262, 60)">
+      <rect x="6" y="0" width="26" height="8" rx="2" fill="#247868"/>
+      <rect x="8" y="8" width="22" height="72" rx="11" fill="#1C334D" stroke="#7CD9C5" stroke-width="1.5"/>
+      <rect x="10" y="60" width="18" height="18" rx="7" fill="url(#jadeGrad)">
+        <animate attributeName="y" values="56;61;56" dur="3.2s" repeatCount="indefinite"/>
+        <animate attributeName="height" values="22;17;22" dur="3.2s" repeatCount="indefinite"/>
+      </rect>
+      <text class="mono-text" x="19" y="96" text-anchor="middle" font-size="10" fill="#7CD9C5">1.67 ml</text>
+      <text class="card-sub" x="19" y="109" text-anchor="middle">LIBRA</text>
+    </g>
+
+    <!-- Bottom Pill -->
+    <rect x="18" y="176" width="294" height="18" rx="9" fill="#194B43"/>
+    <text class="mono-text" x="165" y="189" text-anchor="middle" font-size="10" fill="#9EE8D8">Safe at tau_90: Missed Delta &lt; 0.8 / 1,000</text>
+  </g>
+
+  <!-- CENTER CARD: Cartoon/Vector LIBRA Deconfounded Balance Scale -->
+  <g transform="translate(384, 134)">
+    <rect x="0" y="0" width="432" height="206" rx="16" fill="#102238" fill-opacity="0.90" stroke="#D18624" stroke-width="1.5"/>
+    <text class="card-title" x="216" y="26" text-anchor="middle">Martingale-Deconfounded Bregman Balance</text>
+    <text class="card-sub" x="216" y="43" text-anchor="middle">Orthogonal separation of Causal Gain vs MNAR Ordering Shortcut</text>
+  </g>
+
+  <!-- Scale Pedestal (global coords centered at x=600) -->
+  <g>
+    <rect x="562" y="302" width="76" height="10" rx="5" fill="url(#goldGrad)"/>
+    <rect x="595" y="212" width="10" height="92" rx="4" fill="#E6B268"/>
+    <circle cx="600" cy="214" r="9" fill="#F2B857" stroke="#142942" stroke-width="2.5"/>
+
+    <!-- Animated Balance Beam + Pans -->
+    <g class="scale-beam">
+      <line x1="485" y1="214" x2="715" y2="214" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round"/>
+      <!-- Left Pan: Causal Gain -->
+      <line x1="485" y1="214" x2="467" y2="258" stroke="#9AB5D1" stroke-width="1.6"/>
+      <line x1="485" y1="214" x2="503" y2="258" stroke="#9AB5D1" stroke-width="1.6"/>
+      <path d="M 455 258 Q 485 276 515 258 Z" fill="#247868" stroke="#7CD9C5" stroke-width="1.4"/>
+      <circle cx="485" cy="248" r="11" fill="#48B89F"/>
+      <text class="mono-text" x="485" y="252" text-anchor="middle" font-size="11" fill="#0B1929">J</text>
+      <text class="mono-text" x="485" y="286" text-anchor="middle" font-size="10.5" fill="#7CD9C5">Causal Gain</text>
+
+      <!-- Right Pan: Cost & Decoy Filter -->
+      <line x1="715" y1="214" x2="697" y2="258" stroke="#9AB5D1" stroke-width="1.6"/>
+      <line x1="715" y1="214" x2="733" y2="258" stroke="#9AB5D1" stroke-width="1.6"/>
+      <path d="M 685 258 Q 715 276 745 258 Z" fill="#23456E" stroke="#8BA9CC" stroke-width="1.4"/>
+      <rect x="703" y="238" width="24" height="18" rx="4" fill="#D18624"/>
+      <text class="mono-text" x="715" y="251" text-anchor="middle" font-size="10" fill="#142942">c_g</text>
+      <text class="mono-text" x="715" y="286" text-anchor="middle" font-size="10.5" fill="#F2B857">Budget Cost</text>
+    </g>
+
+    <!-- Bottom Formula Strip -->
+    <rect x="410" y="315" width="380" height="18" rx="9" fill="#1B324D"/>
+    <text class="mono-text" x="600" y="328" text-anchor="middle" font-size="10" fill="#E9EFF6">
+      D(p+ || p) = D(p+ || p_bar) [Intrinsic] + D(p_bar || p) [MNAR Bias]
+    </text>
+  </g>
+
+  <!-- RIGHT CARD: Amortized O(G) Bellman & Ward Triage -->
+  <g transform="translate(834, 134)">
+    <rect x="0" y="0" width="330" height="206" rx="16" fill="#102238" fill-opacity="0.88" stroke="#2F557F" stroke-width="1.5"/>
+    <text class="card-title" x="18" y="26">Amortized O(G) Bellman Planner</text>
+    <text class="card-sub" x="18" y="43">Trapezoidal Double-Q + Lagrangian Ward Allocator</text>
+
+    <!-- Animated Q_k Action-Value Bars -->
+    <g transform="translate(18, 62)">
+      <text class="mono-text" x="0" y="12" font-size="10" fill="#DCE9F8">Panel 1 (ABG)</text>
+      <rect x="96" y="2" width="198" height="13" rx="6.5" fill="#1C334D"/>
+      <rect class="bar-1" x="96" y="2" width="134" height="13" rx="6.5" fill="url(#jadeGrad)"/>
+      <text class="mono-text" x="242" y="12" font-size="9.5" fill="#7CD9C5">Q_k / c_1</text>
+
+      <text class="mono-text" x="0" y="38" font-size="10" fill="#DCE9F8">Panel 2 (Renal)</text>
+      <rect x="96" y="28" width="198" height="13" rx="6.5" fill="#1C334D"/>
+      <rect class="bar-2" x="96" y="28" width="96" height="13" rx="6.5" fill="#4F779E"/>
+      <text class="mono-text" x="242" y="38" font-size="9.5" fill="#9AB5D1">Q_k / c_2</text>
+
+      <text class="mono-text" x="0" y="64" font-size="10" fill="#DCE9F8">Panel 3 (CBC)</text>
+      <rect x="96" y="54" width="198" height="13" rx="6.5" fill="#1C334D"/>
+      <rect class="bar-3" x="96" y="54" width="54" height="13" rx="6.5" fill="#8C6D4F"/>
+      <text class="mono-text" x="242" y="64" font-size="9.5" fill="#CBB59D">Q_k / c_3</text>
+
+      <text class="mono-text" x="0" y="90" font-size="10" fill="#F2B8A8">Decoy (MNAR)</text>
+      <rect x="96" y="80" width="198" height="13" rx="6.5" fill="#1C334D"/>
+      <rect x="96" y="80" width="6" height="13" rx="3" fill="#C45138"/>
+      <text class="mono-text" x="110" y="90" font-size="9.5" fill="#F2B8A8">0.0% selected</text>
+    </g>
+
+    <!-- Bottom Pill -->
+    <rect x="18" y="176" width="294" height="18" rx="9" fill="#23456E"/>
+    <text class="mono-text" x="165" y="189" text-anchor="middle" font-size="10" fill="#DCE9F8">Single Forward Pass: &lt; 0.5 ms / patient</text>
+  </g>
+</svg>
